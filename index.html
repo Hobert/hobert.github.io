@@ -17,7 +17,7 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="zh-CN" href="./index.html">
 <link rel="alternate" hreflang="en" href="./en.html">
-<link rel="stylesheet" href="./assets/site.css">
+<link rel="stylesheet" href="./assets/site.css?v=2ed8ed0d5b">
 
 </head>
 <body>
@@ -306,20 +306,29 @@
         </div>
       </div>
       <div class="reader-body">
-        <div class="paper-scroll" tabindex="0" role="region" aria-label="预览内容，点击可放大">
-          <img class="reader-paper" alt="" aria-describedby="reading-note" draggable="false">
+        <div class="paper-scroll" tabindex="0" role="region" aria-label="内容预览。左右滑动翻页，双指缩放，双击放大或还原。键盘左右键翻页，回车缩放。">
+          <div class="paper-track">
+            <img class="reader-paper" alt="" aria-describedby="reading-note" draggable="false">
+            <img class="adjacent paper-prev" alt="" aria-hidden="true" fetchpriority="low" draggable="false">
+            <img class="adjacent paper-next" alt="" aria-hidden="true" fetchpriority="low" draggable="false">
+          </div>
         </div>
+        <button class="turn-screen" type="button" data-turn><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="8" width="17.6" height="10.8" rx="2" transform="rotate(-32 12 13.4)"/><path d="m16 10 1.7 2.7M3 8a9 9 0 0 1 8-6m-3 0 3 0-1 3"/></svg>横屏阅读</button>
       </div>
       <p class="page-note" id="reading-note"></p>
       <div class="reader-footer">
+        <div class="reader-hint" aria-hidden="true">
+          <span>左右滑动翻页 · 双指缩放</span>
+          <span>单指拖动 · 双击还原</span>
+        </div>
         <div class="steps">
           <button class="round" data-step="-1" aria-label="上一页"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-          <span class="reader-index"></span>
+          <span class="reader-index" aria-live="polite" aria-atomic="true"></span>
           <button class="round" data-step="1" aria-label="下一页"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
         <div class="magnify">
           <button class="round" data-zoom="-1" aria-label="缩小"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
-          <button class="zoom-level" title="适应窗口">100%</button>
+          <button class="zoom-level" title="适应窗口" aria-label="100% · 还原缩放">100%</button>
           <button class="round" data-zoom="1" aria-label="放大"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button>
         </div>
         <a class="reader-file" target="_blank" rel="noopener noreferrer"></a>
@@ -327,5 +336,5 @@
       <div class="reader-thumbs" role="group" aria-label="缩略图导航"></div>
     </div>
   </dialog>
-<script defer src="./assets/client.js"></script><script defer src="./assets/model.js"></script>
+<script defer src="./assets/client.js?v=7bf071957e"></script><script defer src="./assets/model.js?v=ce193d1d7f"></script>
 </body></html>
