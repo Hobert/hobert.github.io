@@ -17,7 +17,10 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="zh-CN" href="./index.html">
 <link rel="alternate" hreflang="en" href="./en.html">
-<link rel="stylesheet" href="./assets/site.css?v=2ed8ed0d5b">
+<link rel="stylesheet" href="./assets/site.css?v=730ceee9fa">
+<link rel="stylesheet" href="./assets/lab.css?v=a3a12504a7">
+<link rel="stylesheet" href="./assets/research.css?v=02318d4d76">
+
 
 </head>
 <body>
@@ -25,7 +28,7 @@
 <header>
   <div class="wrap top">
     <a class="brand" href="#home" aria-label="Hobert Home"><svg viewBox="0 0 46 38" width="40" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2h10l-5.1 14h9.5l5.1-14h10L29 36H19l4.6-12.5h-9.5L9.5 36H0z"/><path d="M38.3 26H46l-3.6 10h-7.7z"/></svg>Hobert</a>
-    <nav id="main-nav" aria-label="Main navigation"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#library">Library</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#about">About</a><a class="mobile-contact" href="#contact">Contact</a></nav>
+    <nav id="main-nav" aria-label="Main navigation"><a href="#home" aria-current="location">Home</a><a href="#projects">Projects</a><a href="#library">Library</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#journal">Journal</a><a href="#about">About</a><a class="mobile-contact" href="#contact">Contact</a></nav>
     <div class="tools">
       <a href="https://github.com/Hobert" class="icon github" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Hobert"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54l-.02-2.1c-3.13.68-3.8-1.34-3.8-1.34-.5-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.58 0-1.23.43-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.04.76 2.1l-.01 3.1c0 .3.2.65.77.54A11.3 11.3 0 0 0 12 .9Z"/></svg></a>
       <a class="lang" href="./index.html" lang="zh-CN" aria-label="中文 · 简体中文"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a>
@@ -55,19 +58,48 @@
     <figure class="model" aria-label="Five-bar balancing robot">
       <div class="viewport">
         <div class="guides" aria-hidden="true">
+          <svg class="board-etch" aria-hidden="true" viewBox="0 0 700 500" fill="none">
+  <defs>
+    <linearGradient id="circuit-fade">
+      <stop stop-color="#6594dd" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#6594dd" stop-opacity=".4"/>
+      <stop offset=".76" stop-color="#6594dd" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#6594dd" stop-opacity="0"/>
+    </linearGradient>
+    <path id="bus-a" pathLength="1" d="M-107 165H30l22-22h37l43-43h52l30 30h78M716 182h-67l-32-32h-69l-34-34h-85"/>
+    <path id="bus-b" pathLength="1" d="M817 38H690l-36 36h-67l-26 26h-43l-25-25h-73M-128 354h94l42-42h76l37 37h40"/>
+  </defs>
+  <g stroke="url(#circuit-fade)" stroke-width="1">
+    <use href="#bus-a"/><use href="#bus-b"/>
+    <path d="M-116 173H35l22-22h36l43-43h43l30 30h81M817 49H695l-36 36h-66l-26 26h-54l-25-25h-60M-126 364h97l42-42h67l37 37h47"/>
+  </g>
+  <g class="bus-pulse" stroke="#4989ff" stroke-width="1.7" stroke-linecap="round"><use href="#bus-a"/><use href="#bus-b"/></g>
+  <g fill="#eff6ff" stroke="#7ba5e2">
+    <circle cx="89" cy="143" r="3"/><circle cx="84" cy="312" r="3"/><circle cx="654" cy="74" r="3"/><circle cx="617" cy="150" r="3"/>
+  </g>
+</svg>
           <i class="target tl"></i><i class="target tr"></i><i class="target bl"></i><i class="target br"></i>
           <svg class="plot" viewBox="0 0 700 500" fill="none">
             <ellipse cx="347" cy="350" rx="279" ry="104" stroke-dasharray="4 6"/>
             <path d="m43 408 599-118M94 251l515 208" stroke-dasharray="4 6"/>
             <path d="M345 239v15m0 192v15m-285-111h16m542 0h16"/>
+            <g class="orbit-ink" stroke-linecap="round" stroke-width="2">
+  <ellipse pathLength="1" cx="347" cy="350" rx="279" ry="104"/>
+  <ellipse pathLength="1" cx="347" cy="350" rx="279" ry="104"/>
+</g>
           </svg>
         </div>
         <div class="shadow"></div>
         <img class="poster" src="./assets/images/assembly.webp" alt="Illustration of the five-bar robot" width="1400" height="1000" fetchpriority="high">
-        <canvas role="img" aria-label="Five-bar robot illustration. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+        <div class="mini-preview"><img id="lab-photo" alt="Robotics Lab"></div>
+        <canvas id="lab-canvas" role="img" aria-label="Five-bar robot illustration. Drag or use the arrow keys to rotate. Press Home to reset." data-lab-label="Robotics lab. Select an exhibit or the floor, or drive with the arrow keys."></canvas>
+        <div class="lab-pins"><button class="lab-pin" data-stop="balance" aria-label="01 Five-bar robot"><b>01</b> <span>Five-bar robot</span></button><button class="lab-pin" data-stop="scope" aria-label="02 Scope"><b>02</b> <span>Scope</span></button><button class="lab-pin" data-stop="board" aria-label="03 STM32"><b>03</b> <span>STM32</span></button><button class="lab-pin" data-stop="glove" aria-label="04 Haptic glove"><b>04</b> <span>Haptic glove</span></button><button class="lab-pin" data-stop="ros" aria-label="05 ROS robot"><b>05</b> <span>ROS robot</span></button><button class="lab-pin" data-stop="pc" aria-label="06 PC"><b>06</b> <span>PC</span></button><button class="lab-pin" data-stop="awards" aria-label="07 Awards"><b>07</b> <span>Awards</span></button></div>
+        <div class="lab-sets" role="group" aria-label="Lab styles"><i></i>
+    <button type="button" data-lab-style="day" title="Day" aria-label="Day" aria-pressed="true"><b aria-hidden="true"></b><span>Day</span></button><button type="button" data-lab-style="tide" title="Deep sea" aria-label="Deep sea" aria-pressed="false"><b aria-hidden="true"></b><span>Deep sea</span></button><button type="button" data-lab-style="dusk" title="Dusk" aria-label="Dusk" aria-pressed="false"><b aria-hidden="true"></b><span>Dusk</span></button>
+    <small role="status"></small></div>
         <div class="labels" aria-hidden="true">
           <svg viewBox="0 0 700 500" fill="none">
-            <path d="M309 98 217 47H86M523 298l54 39h87"/>
+            <path pathLength="1" d="M309 98 217 47H86M523 298l54 39h87"/>
             <circle class="halo" cx="309" cy="98" r="9"/><circle cx="309" cy="98" r="4"/><circle class="halo" cx="523" cy="298" r="9"/><circle cx="523" cy="298" r="4"/>
           </svg>
           <span class="tag board">TC264</span><span class="tag linkage">Linkage</span>
@@ -75,9 +107,14 @@
       </div>
       <figcaption>
         <span class="figure-id"><b>FIG. 01</b> Five-bar balancing robot <small>Illustration</small></span>
+        <div class="mini-tools"><button class="lab-index"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>Exhibits<small>07</small></button>
+          <span class="mini-help">Click to drive or inspect</span>
+        </div>
         <div class="view-tools">
-          <span class="drag-hint"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7.5c-4 1-6.5 2.4-6.5 4.8 0 2.9 4.6 5.1 10.5 5.1s10.5-2.3 10.5-5.1-4.2-5.1-10.3-5.1m3.3-3.1-3.3 3.1 3 3.2"/></svg>Drag to rotate</span>
+          <a class="lab-entry" href="./lab-en.html" aria-expanded="false"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7ZM3 7l9 5.2L21 7m-9 5.2v10"/></svg>3D Lab</span><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Robot</span></a>
+          <a class="mini-expand" href="./lab-en.html" title="Open full lab"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg>Full lab</a>
           <button type="button" data-explode aria-pressed="false" title="Explode / assemble"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg><span>Explode</span><span>Assemble</span></button>
+          <button id="lab-reset" aria-label="Reset robot" title="Reset robot"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a8.5 8.5 0 1 1 1.4 6M3.5 4.5V11H10"/></svg></button>
           <button type="button" data-reset aria-label="Reset view" title="Reset view"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a8.5 8.5 0 1 1 1.4 6M3.5 4.5V11H10"/></svg></button>
         </div>
       </figcaption>
@@ -93,6 +130,7 @@
       <button class="card" type="button" aria-haspopup="dialog" data-project="glove">
         <span class="cover cover-glove">
           <span class="number" aria-hidden="true">01</span>
+          <span class="frame-marks" aria-hidden="true"></span>
           <img class="" loading="lazy" src="./assets/images/glove.webp" alt="">
           <span class="circle-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </span>
@@ -104,6 +142,7 @@
       <button class="card" type="button" aria-haspopup="dialog" data-project="balance">
         <span class="cover cover-leg">
           <span class="number" aria-hidden="true">02</span>
+          <span class="frame-marks" aria-hidden="true"></span>
           <img class="" loading="lazy" src="./assets/images/leg.webp" alt="">
           <span class="circle-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </span>
@@ -115,6 +154,7 @@
       <button class="card" type="button" aria-haspopup="dialog" data-project="mcore">
         <span class="cover cover-mcore">
           <span class="number" aria-hidden="true">03</span>
+          <span class="frame-marks" aria-hidden="true"></span>
           <img class="" loading="lazy" src="./assets/images/mcore.webp" alt="">
           <span class="circle-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </span>
@@ -126,6 +166,7 @@
       <button class="card" type="button" aria-haspopup="dialog" data-project="wetland">
         <span class="cover cover-wetland">
           <span class="number" aria-hidden="true">04</span>
+          <span class="frame-marks" aria-hidden="true"></span>
           <img class="" loading="lazy" src="./assets/images/wetland.webp" alt="">
           <span class="circle-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </span>
@@ -137,6 +178,7 @@
       <button class="card" type="button" aria-haspopup="dialog" data-project="gimbal">
         <span class="cover cover-control">
           <span class="number" aria-hidden="true">05</span>
+          <span class="frame-marks" aria-hidden="true"></span>
           <img class="" loading="lazy" src="./assets/images/control.webp" alt="">
           <span class="circle-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </span>
@@ -148,6 +190,7 @@
       <button class="card" type="button" aria-haspopup="dialog" data-project="ros">
         <span class="cover cover-chassis">
           <span class="number" aria-hidden="true">06</span>
+          <span class="frame-marks" aria-hidden="true"></span>
           <img class="" loading="lazy" src="./assets/images/chassis.webp" alt="">
           <span class="circle-link"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
         </span>
@@ -162,7 +205,9 @@
   </div>
   <div class="documents"><article class="document">
     <button class="doc-open" data-book="portfolio" data-number="1" aria-haspopup="dialog">
-      <span class="doc-preview"><img loading="lazy" decoding="async" class="" src="./assets/pages/portfolio-1-sm.webp" alt=""><span class="page-count">PDF · 8 pages</span></span>
+      <span class="doc-preview">
+        <img loading="lazy" decoding="async" class="doc-leaf leaf-2" src="./assets/pages/portfolio-3-sm.webp" alt=""><img loading="lazy" decoding="async" class="doc-leaf leaf-1" src="./assets/pages/portfolio-2-sm.webp" alt="">
+        <img loading="lazy" decoding="async" class="doc-front" src="./assets/pages/portfolio-1-sm.webp" alt=""><span class="page-count">PDF · 8 pages</span></span>
       <span class="doc-name">Engineering Portfolio<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
     <p>Design notes and test results for four electronics and robotics projects.</p>
@@ -172,7 +217,9 @@
     </div>
   </article><article class="document">
     <button class="doc-open" data-book="profile" data-number="1" aria-haspopup="dialog">
-      <span class="doc-preview"><img loading="lazy" decoding="async" class="" src="./assets/pages/profile-1-sm.webp" alt=""><span class="page-count">Slides · 5 pages</span></span>
+      <span class="doc-preview">
+        <img loading="lazy" decoding="async" class="doc-leaf leaf-2" src="./assets/pages/profile-3-sm.webp" alt=""><img loading="lazy" decoding="async" class="doc-leaf leaf-1" src="./assets/pages/profile-2-sm.webp" alt="">
+        <img loading="lazy" decoding="async" class="doc-front" src="./assets/pages/profile-1-sm.webp" alt=""><span class="page-count">Slides · 5 pages</span></span>
       <span class="doc-name">Profile & Internship<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
     <p>My background, board design and production, motion control and experimental work.</p>
@@ -182,7 +229,9 @@
     </div>
   </article><article class="document">
     <button class="doc-open" data-book="projects" data-number="1" aria-haspopup="dialog">
-      <span class="doc-preview"><img loading="lazy" decoding="async" class="" src="./assets/pages/projects-5-sm.webp" alt=""><span class="page-count">Slides · 6 pages</span></span>
+      <span class="doc-preview">
+        <img loading="lazy" decoding="async" class="doc-leaf leaf-2" src="./assets/pages/projects-1-sm.webp" alt=""><img loading="lazy" decoding="async" class="doc-leaf leaf-1" src="./assets/pages/projects-6-sm.webp" alt="">
+        <img loading="lazy" decoding="async" class="doc-front" src="./assets/pages/projects-5-sm.webp" alt=""><span class="page-count">Slides · 6 pages</span></span>
       <span class="doc-name">Project Presentations<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
     <p>Competition prototypes, the haptic glove, battery research and Wetland Guardian.</p>
@@ -194,27 +243,31 @@
 </section>
 <section id="research" class="block">
   <div class="wrap">
-    <div class="section-head"><h2>Research</h2><button type="button" class="text-action" data-book="projects" data-number="4" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20M4 4v13h16V4M12 17v4m-3 1 3-2 3 2"/><path d="m10 8 4.2 2.5L10 13z"/></svg>Lab slides</button></div>
+    <div class="section-head"><h2>Research</h2><a class="study-all" aria-haspopup="dialog" href="./research-en.html">Explore research<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
     <div class="research">
       <figure class="sample">
         <img class="" loading="lazy" src="./assets/images/separator.webp" alt="Stretching a composite separator">
-        <img class="" loading="lazy" src="./assets/images/micrograph.webp" alt="Microscopy and elemental maps">
+        <a class="study-title micro-detail" href="./research-en.html#morphology" aria-haspopup="dialog"><img class="" loading="lazy" src="./assets/images/micrograph.webp" alt="Microscopy and elemental maps"></a>
         <figcaption><b>FIG. 02</b> Composite film and fibre morphology</figcaption>
+        <button type="button" class="text-action" data-book="projects" data-number="4" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20M4 4v13h16V4M12 17v4m-3 1 3-2 3 2"/><path d="m10 8 4.2 2.5L10 13z"/></svg>Lab slides</button>
       </figure>
       <div class="papers">
         <article>
           <div class="paper-meta"><strong>Energy & Fuels</strong><span>First author</span><time>2026.07.08</time></div>
-          <h3 lang="en"><a href="https://doi.org/10.1021/acs.energyfuels.6c01574" class="" target="_blank" rel="noopener noreferrer">ZIF-8-Functionalized Flame-Retardant and Elastic PAN Separator for High-Safety Lithium–Sulfur Batteries <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <h3 lang="en"><a class="study-title" aria-haspopup="dialog" href="./research-en.html#energy">ZIF-8-Functionalized Flame-Retardant and Elastic PAN Separator for High-Safety Lithium–Sulfur Batteries <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></h3>
           <p>I prepared membranes, tested their performance and co-wrote the paper. Cells retained over 98.3% coulombic efficiency after 100 cycles at 0.2 C.</p>
+          <a class="study-entry" aria-haspopup="dialog" href="./research-en.html#morphology">SEM & cycling data<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </article><article>
           <div class="paper-meta"><strong>RSC Advances</strong><span>Seventh author</span><time>2026.07.20</time></div>
-          <h3 lang="en"><a href="https://doi.org/10.1039/D6RA03998G" class="" target="_blank" rel="noopener noreferrer">Sodium alginate regulated MXene dispersion in electrospun PVA networks for flame resistant lithium–sulfur battery separators <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <h3 lang="en"><a class="study-title" aria-haspopup="dialog" href="./research-en.html#rsc">Sodium alginate regulated MXene dispersion in electrospun PVA networks for flame resistant lithium–sulfur battery separators <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></h3>
           <p>I contributed resources to this study of sodium alginate and MXene dispersion in flame-resistant battery separators.</p>
+          <a class="study-entry" aria-haspopup="dialog" href="./research-en.html#rsc">Design & publication<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </article>
         <article>
           <div class="paper-meta"><strong>Published patent application</strong><span>Second inventor</span><time>2026.05.01</time></div>
-          <h3><a href="https://patents.google.com/patent/CN121965059A/zh" class="" target="_blank" rel="noopener noreferrer">MOF-doped separator for lithium–sulfur batteries, preparation method and applications <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <h3><a class="study-title" aria-haspopup="dialog" href="./research-en.html#patent">MOF-doped separator for lithium–sulfur batteries, preparation method and applications <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></h3>
           <p>CN121965059A</p>
+          <a class="study-entry" aria-haspopup="dialog" href="./research-en.html#patent">Structure & mechanism<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </article>
       </div>
     </div>
@@ -222,7 +275,7 @@
 </section>
 <section class="wrap block" id="awards">
   <div class="section-head"><h2>Awards & Certificates</h2></div>
-  <div class="stats"><div><strong>1 <small>/ 137</small></strong><span>Major rank</span></div><div><strong>4.39 <small>/ 5</small></strong><span>GPA · Six semesters</span></div><div><strong>17</strong><span>National competition awards</span></div><div><strong>3</strong><span>National first prizes</span></div></div>
+  <div class="stats"><div><strong><i>1</i> <small>/ 137</small></strong><span>Major rank</span></div><div><strong><i>4</i><i>.</i><i>3</i><i>9</i> <small>/ 5</small></strong><span>GPA · Six semesters</span></div><div><strong><i>1</i><i>7</i></strong><span>National competition awards</span></div><div><strong><i>3</i></strong><span>National first prizes</span></div></div>
   <p class="award-note">Recipient of the National Scholarship and the university’s first-class scholarship. Awards cover three academic years and include one national excellence award.</p>
   <div class="cert-controls" role="group" aria-label="Filter certificates">
     <button type="button" data-group="featured" aria-controls="cert-grid" aria-pressed="true">Featured<small>6</small></button><button type="button" data-group="national" aria-controls="cert-grid" aria-pressed="false">National<small>12</small></button><button type="button" data-group="regional" aria-controls="cert-grid" aria-pressed="false">Regional<small>2</small></button><button type="button" data-group="school" aria-controls="cert-grid" aria-pressed="false">University<small>3</small></button><button type="button" data-group="all" aria-controls="cert-grid" aria-pressed="false">All<small>17</small></button>
@@ -272,6 +325,59 @@
       </button>
     </li></ul>
 </section>
+<section id="journal" aria-labelledby="journal-title">
+    <div class="block wrap">
+      <div class="section-head">
+        <h2 id="journal-title">Journal</h2>
+        <div class="diary-menu">
+          <span data-j-owner></span>
+          <button type="button" class="diary-today">This month</button>
+          <div class="diary-year"><button type="button" class="diary-step" data-j-step="prev-year" aria-label="Previous year"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><b></b><button type="button" class="diary-step" data-j-step="next-year" aria-label="Next year"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+        </div>
+      </div>
+      <div class="journal-box">
+        <div class="diary-chart">
+          <div class="diary-week" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span><span>Sun</span></div>
+          <div class="diary-pan">
+            <div class="diary-strip">
+              <div class="diary-months" role="group" aria-label="Select month"></div>
+              <div class="diary-days" role="group" aria-label="Journal calendar. Use arrow keys to choose a date."></div>
+            </div>
+          </div>
+          <div class="diary-tip" hidden aria-hidden="true"></div>
+        </div>
+        <div class="diary-key">
+          <span class="diary-total"></span>
+          <span class="diary-scale">Short<i></i><i></i><i></i><i></i>Long</span>
+        </div>
+        <div class="diary-month">
+          <div class="diary-caption">
+            <h3></h3>
+            <span class="diary-count"></span>
+            <div class="diary-pager"><button type="button" class="diary-step" data-j-step="prev" aria-label="Previous month"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" class="diary-step" data-j-step="next" aria-label="Next month"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+          </div>
+          <div class="diary-list" aria-live="polite" aria-atomic="true"></div>
+          <div class="diary-blank" hidden><p></p><svg class="diary-sketch" aria-hidden="true" viewBox="0 0 230 90" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <path opacity=".34" stroke-dasharray="2 6" d="M6 72h218M18 46h52m94 0h50M55 19h33m87 0h12M31 66V33m168 33V14"/>
+  <path d="M27 47h8m-4-4v8m165-19h6m-3-3v6M65 17h7m-3.5-3.5v7" opacity=".7"/>
+  <path class="track-ink" stroke-width="1.6" pathLength="1" stroke-dasharray="1" d="M25 72h25c14 0 13-11 22-11s10 11 22 11h109"/>
+  <g class="sketch-rover" stroke-width="1.85">
+   <g fill="#f6faff"><circle cx="104" cy="60" r="11.6"/><circle cx="104" cy="60" r="6.5"/>
+   <path d="M89 21 76 37l28 23 29-23-12-16M95 22l-12 15 21 18 22-18-11-14"/>
+   <path d="M86 13h52l17 8v13h-50l-19-9z" fill="#dceaff"/><path d="m86 13 19 8h50m-50 0v13M95 13l8-6h23l7 6m-34-1h28"/>
+   <path d="m113 26-15 17 34 17 32-17-16-17-5 3 13 13-24 13-26-13 12-13z" fill="#f6faff"/>
+   <circle cx="132" cy="59" r="13"/><circle cx="132" cy="59" r="8"/><circle cx="132" cy="59" r="2.3"/>
+   <circle cx="116" cy="27" r="3.3"/><circle cx="145" cy="27" r="3.3"/></g>
+   <path d="M126 25h9m-9 3h9m-9 3h9M91 20l9 4"/>
+   <path class="sketch-wave" d="M145 11a7 7 0 0 1 6-5m-4 9a12 12 0 0 1 11-7" />
+  </g>
+</svg></div>
+          <button type="button" class="diary-more" hidden>Show the full month<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to browse by date.</noscript>
+    </div>
+  </section>
 <section id="about" class="wrap block">
   <div class="about-copy">
     <h2>About Me</h2>
@@ -283,7 +389,7 @@
     </dl>
     <div class="bio-links"><button type="button" class="text-action" data-book="profile" data-number="1" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h20M4 4v13h16V4M12 17v4m-3 1 3-2 3 2"/><path d="m10 8 4.2 2.5L10 13z"/></svg>Profile slides</button><button type="button" class="text-action" data-book="profile" data-number="2" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3.6 5.5 3.6 2 4.5v15c3.5-1 7-1 10 1.1 3-2.1 6.5-2.1 10-1.1v-15c-3.5-.9-7-.9-10 1.5zm0 0v14"/></svg>Internship</button><a href="https://github.com/Hobert/robotics-embedded-portfolio" class="repo" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </div>
-  <figure class="portrait"><img class="" loading="eager" fetchpriority="low" src="./assets/images/portrait.webp" alt="Testing the mobile robot in the lab"><figcaption><b>FIG. 03</b> Testing the mobile robot in the lab</figcaption></figure>
+  <figure class="portrait"><span class="portrait-window"><img class="" loading="eager" fetchpriority="low" src="./assets/images/portrait.webp" alt="Testing the mobile robot in the lab"></span><figcaption><b>FIG. 03</b> Testing the mobile robot in the lab</figcaption></figure>
 </section>
 </main>
 <footer id="contact">
@@ -292,6 +398,21 @@
     <div><h2>Get in touch</h2><p>Let’s talk robotics, embedded development or research.</p></div>
     <div class="email"><a href="mailto:2716412428@qq.com">2716412428@qq.com <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button data-copy aria-label="Copy email" title="Copy email"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4q0-1-1-1H5a2 2 0 0 0-2 2v10q0 1 1 1h1"/></svg></button><span role="status"></span></div>
    </div>
+   <svg class="scope-trace" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 72" fill="none">
+  <defs>
+    <linearGradient id="trace-fade">
+      <stop stop-color="#70a6ff" stop-opacity=".06"/>
+      <stop offset=".25" stop-color="#70a6ff" stop-opacity=".38"/>
+      <stop offset=".65" stop-color="#75caff" stop-opacity=".64"/>
+      <stop offset=".9" stop-color="#70a6ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#70a6ff" stop-opacity=".04"/>
+    </linearGradient>
+    <path id="scope-signal" pathLength="1" vector-effect="non-scaling-stroke" d="M0 36h205q5 0 7-3t6 3t6 3t7-3h54c18 0 18-10 28-10s10 20 20 20s10-20 20-20s10 20 20 20s10-10 28-10h79q10 0 10-10V20q0-4 4-4h22q4 0 4 4v32q0 4 4 4h22q4 0 4-4V20q0-4 4-4h22q4 0 4 4v32q0 4 4 4h22q4 0 4-4V20q0-4 4-4h22q4 0 4 4v6q0 10 10 10h37c14 0 20-24 34-24s20 48 34 48s20-48 34-48s20 48 34 48s20-36 34-36s20 22 34 22s20-16 34-16s20 9 34 9s20-3 34-3H1200"/>
+  </defs>
+  <path opacity=".28" stroke="#85ace0" stroke-dasharray="1 11" d="M0 36H1200"/>
+  <use href="#scope-signal" stroke="url(#trace-fade)" stroke-width="1.3"/>
+  <use class="scope-flash" href="#scope-signal" stroke="#86dbff" stroke-width="2"/>
+</svg>
    <div class="base"><span>© 2026 Hongbo Xiao</span><a href="https://github.com/Hobert" class="foot-git" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54l-.02-2.1c-3.13.68-3.8-1.34-3.8-1.34-.5-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.58 0-1.23.43-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.04.76 2.1l-.01 3.1c0 .3.2.65.77.54A11.3 11.3 0 0 0 12 .9Z"/></svg>GitHub</a><a href="#home">Back to top<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a></div>
   </div>
 </footer>
@@ -336,5 +457,307 @@
       <div class="reader-thumbs" role="group" aria-label="Thumbnails"></div>
     </div>
   </dialog>
-<script defer src="./assets/client.js?v=7bf071957e"></script><script defer src="./assets/model.js?v=ce193d1d7f"></script>
+<dialog class="lab-sheet" aria-labelledby="lab-title">
+  <div class="lab-sheet-head"><span id="lab-counter"></span>
+    <button id="lab-inspect" hidden aria-pressed="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7ZM3 7l9 5.2L21 7m-9 5.2v10"/></svg><span>Model</span><span>Details</span></button>
+    <button id="lab-close" aria-label="Close"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div class="lab-turntable" data-label="3D exhibit. Drag or press arrow keys to rotate.">
+    <span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7.5c-4 1-6.5 2.4-6.5 4.8 0 2.9 4.6 5.1 10.5 5.1s10.5-2.3 10.5-5.1-4.2-5.1-10.3-5.1m3.3-3.1-3.3 3.1 3 3.2"/></svg>3D illustration · Drag to rotate</span>
+    <label id="grip-controls" hidden>Flexion <input type="range" id="grip" min="0" max="100" value="48"></label>
+  </div>
+  <div class="lab-scroll"><h2 id="lab-title"></h2><p id="lab-sub"></p><div id="lab-content"></div></div>
+</dialog>
+<template id="directory"><div class="lab-list"><button data-stop="balance"><strong>01</strong><span>Five-bar robot<small>Mechanics & control</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-stop="scope"><strong>02</strong><span>Scope<small>Signals & debugging</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-stop="board"><strong>03</strong><span>STM32<small>Mcore boards & internship</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-stop="glove"><strong>04</strong><span>Haptic glove<small>Digital twin & haptics</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-stop="ros"><strong>05</strong><span>ROS robot<small>Mapping, navigation & vision</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-stop="pc"><strong>06</strong><span>Computer<small>Research, portfolio & CV</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button data-stop="awards"><strong>07</strong><span>Awards<small>Honors & certificates</small></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></template>
+<template id="ex-balance" data-name="Five-bar robot" data-n="01" data-summary="Mechanics & control"><div class="lab-pictures"><figure><img src="./assets/images/leg.webp" alt="Two-wheel prototype"><figcaption>Two-wheel prototype</figcaption></figure><figure><img src="./assets/images/rig.webp" alt="Linkage CAD study"><figcaption>Linkage CAD study</figcaption></figure></div><div class="lab-note"><h3>Five-bar linkage</h3><p>One TC264 core processes CCD readings. Differential wheel speed steers the vehicle, and a lookup table maps leg height to the five-bar geometry. The interactive model on this page illustrates that mechanism.</p></div><div class="lab-note"><h3>Balance control</h3><p>Even at rest, the gyroscope reported a nonzero rate. I calibrated the three axes and used a second-order complementary filter to estimate attitude. I tested the pitch model in Simulink before implementing cascaded PID loops for angle and angular rate.</p></div><div class="lab-pictures"><figure><img src="./assets/images/bridge.webp" alt="Staggered bridge test"><figcaption>Staggered bridge test</figcaption></figure><figure><img src="./assets/images/steps.webp" alt="Step test"><figcaption>Step test</figcaption></figure></div><a class="lab-link" href="./en.html#read-portfolio-6">Project slides<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3.6 5.5 3.6 2 4.5v15c3.5-1 7-1 10 1.1 3-2.1 6.5-2.1 10-1.1v-15c-3.5-.9-7-.9-10 1.5zm0 0v14"/></svg></a><a class="lab-link" href="./en.html#project-balance">Full project & photos<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="lab-link" href="https://github.com/Hobert/robotics-embedded-portfolio/tree/main/projects/self-balancing-robot" target="_blank" rel="noopener noreferrer">Project repository<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></template><template id="ex-scope" data-name="Scope" data-n="02" data-summary="Signals & debugging"><div class="lab-demo">
+     <canvas id="signals" width="900" height="350" aria-label="Simulated sine and square waves"></canvas>
+     <div class="scope-buttons"><button id="hold">Hold</button><label>Timebase <select id="base"><option value="0.5" >0.5 ms/div</option><option value="1" selected>1 ms/div</option><option value="2" >2 ms/div</option><option value="5" >5 ms/div</option></select></label></div>
+  </div><p class="lab-caption">The two signals are simulated. The field notes below describe actual projects.</p><div class="lab-note"><h3>Attitude estimation · Robot</h3><p>Even at rest, the gyroscope reported a nonzero rate. I calibrated the three axes and used a second-order complementary filter to estimate attitude. I tested the pitch model in Simulink before implementing cascaded PID loops for angle and angular rate.</p></div><div class="lab-note"><h3>Serial I/O · Gimbal</h3><p>I combined DMA with UART idle-line interrupts and a ring buffer to decouple data reception from parsing. I integrated the control loop and tested each task on the vehicle.</p></div><a class="lab-link" href="./en.html#read-portfolio-5">Gimbal testing<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3.6 5.5 3.6 2 4.5v15c3.5-1 7-1 10 1.1 3-2.1 6.5-2.1 10-1.1v-15c-3.5-.9-7-.9-10 1.5zm0 0v14"/></svg></a><a class="lab-link" href="./en.html#project-gimbal">Vision control project<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></template><template id="ex-board" data-name="STM32" data-n="03" data-summary="Mcore boards & internship"><div class="lab-pictures"><figure><img src="./assets/images/mcore.webp" alt="STM32 core board"><figcaption>STM32 core board</figcaption></figure><figure><img src="./assets/images/stack.webp" alt="Assembled board stack"><figcaption>Assembled board stack</figcaption></figure></div><div class="lab-note"><h3>Board design & internship</h3><p>During my internship at Hubei Micu Electronics I designed the schematics and PCBs, soldered prototypes and handled the first power-on. The core board supports the STM32F103VET6 and F407VET6 with onboard DAPLink debugging.</p></div><div class="lab-note"><h3>STM32F103VET6 & SPI flash</h3><p>The four SPI traces are highlighted in orange. Open a CAD detail to enlarge it.</p></div><div class="board-files"><a href="./assets/lab/schematic.webp"><img src="./assets/lab/schematic.webp" alt="">Schematic <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></a><a href="./assets/lab/pcb.webp"><img src="./assets/lab/pcb.webp" alt="">PCB <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></a></div>
+      <p class="lab-caption"><a href="https://oshwhub.com/the-first-development-team-of-no/kong-zhi-ban" target="_blank" rel="noopener noreferrer">Mcore · micu_v2.0 · GPL 3.0 ↗</a></p><div class="lab-note"><h3>Board bring-up</h3><p>I wrote peripheral drivers, checked SPI flash readback and verified temperature, humidity and motion data over I²C. I then connected the two boards to validate motor response and the OLED display.</p></div><a class="lab-link" href="./en.html#read-profile-2">Project slides<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3.6 5.5 3.6 2 4.5v15c3.5-1 7-1 10 1.1 3-2.1 6.5-2.1 10-1.1v-15c-3.5-.9-7-.9-10 1.5zm0 0v14"/></svg></a><a class="lab-link" href="./en.html#project-mcore">Full project & photos<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="lab-link" href="https://oshwhub.com/the-first-development-team-of-no/kong-zhi-ban" target="_blank" rel="noopener noreferrer">Open hardware files<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></template><template id="ex-glove" data-name="Haptic glove" data-n="04" data-summary="Digital twin & haptics"><div class="lab-demo">
+    <svg viewBox="0 0 440 177" role="img" aria-label="Finger flexion and cable tension diagram">
+      <g stroke="#526e8e" opacity=".4"><path d="M0 0v177 M0 0h440"/><path d="M26 0v177 M0 26h440"/><path d="M52 0v177 M0 52h440"/><path d="M78 0v177 M0 78h440"/><path d="M104 0v177 M0 104h440"/><path d="M130 0v177 M0 130h440"/><path d="M156 0v177 M0 156h440"/><path d="M182 0v177 M0 182h440"/><path d="M208 0v177 M0 208h440"/><path d="M234 0v177 M0 234h440"/><path d="M260 0v177 M0 260h440"/><path d="M286 0v177 M0 286h440"/><path d="M312 0v177 M0 312h440"/><path d="M338 0v177 M0 338h440"/><path d="M364 0v177 M0 364h440"/><path d="M390 0v177 M0 390h440"/><path d="M416 0v177 M0 416h440"/><path d="M442 0v177 M0 442h440"/></g>
+      <path d="M24 117H110L142 100" stroke="#79a0c9" stroke-width="23" fill="none" stroke-linecap="round"/>
+      <circle cx="68" cy="78" r="22" stroke="#648cc1" stroke-width="3" fill="#122333"/>
+      <path id="g-cable" fill="none" stroke="#ffc160" stroke-width="3"/>
+      <path id="g-finger" fill="none" stroke="#67d8ff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+      <g id="g-joints" fill="#152740" stroke="#9bdfff" stroke-width="3"></g>
+      <g id="g-spool" stroke="#ffbb53" stroke-width="3"><circle cx="68" cy="78" r="14" fill="#394963"/><path d="M68 78h14"/></g>
+      <g fill="#c2e3ff" font-family="monospace" font-size="12"><text x="25" y="34">SERVO</text><text x="24" y="158">FLEX SENSOR</text><text x="275" y="25">DIGITAL TWIN</text></g>
+    </svg>
+    <label>Flexion<input type="range" min="0" max="100" value="48" id="flex"><output for="flex"></output></label>
+    <div id="g-feedback"></div>
+  </div><p class="lab-caption">Drag to simulate grasping. The diagram shows one finger. Flexion and cable response are illustrative.</p><div class="lab-pictures"><figure><img src="./assets/images/glove.webp" alt="VR haptic glove"><figcaption>VR haptic glove</figcaption></figure><figure><img src="./assets/images/hand.webp" alt="Testing the cable drive"><figcaption>Testing the cable drive</figcaption></figure></div><div class="lab-note"><h3>Flexion & cable feedback</h3><p>I designed the system architecture, modelled the glove and developed the control electronics. Flexion measurements travel over Bluetooth to animate a virtual hand. When it grips an object, servos pull on cables to resist finger movement.</p></div><div class="lab-note"><h3>Prototype tests</h3><p>We took the prototype to a community centre for hands-on demonstrations and discussed finger movement and training records with rehabilitation clinicians. A separate exoskeleton uses five actuator modules to move individual fingers.</p></div><a class="lab-link" href="./en.html#read-projects-3">Project slides<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3.6 5.5 3.6 2 4.5v15c3.5-1 7-1 10 1.1 3-2.1 6.5-2.1 10-1.1v-15c-3.5-.9-7-.9-10 1.5zm0 0v14"/></svg></a><a class="lab-link" href="./en.html#project-glove">Full project & photos<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></template><template id="ex-ros" data-name="ROS robot" data-n="05" data-summary="Mapping, navigation & vision"><div class="lab-pictures"><figure><img src="./assets/images/chassis.webp" alt="Omnidirectional platform"><figcaption>Omnidirectional platform</figcaption></figure><figure><img src="./assets/images/nav.webp" alt="Onboard mapping"><figcaption>Onboard mapping</figcaption></figure></div><div class="lab-note"><h3>Mapping & multi-goal navigation</h3><p>I tested navigation in Gazebo, deployed ROS on an Intel NUC and connected it to an STM32F4 chassis. I used Gmapping, AMCL and DWA for mapping, localisation and local avoidance, and sent successive goal poses via actionlib.</p></div><div class="lab-pictures">
+      <figure><a class="lab-map" href="./assets/lab/ros-grid.png"><img alt="View the full raw occupancy grid" src="./assets/lab/ros-grid.png"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></a><figcaption>Grid detail · 2 cm/cell</figcaption></figure>
+      <figure><img src="./assets/images/survey.webp" alt="Navigation arena"><figcaption>Navigation arena</figcaption></figure></div><div class="lab-note"><h3>Visual recognition</h3><p>I led two editions of the target event, handling system design, onboard vision and integration. I processed camera frames with OpenCV and checked the results on the vehicle display.</p></div><a class="lab-link" href="./en.html#read-portfolio-4">Project slides<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 3.6 5.5 3.6 2 4.5v15c3.5-1 7-1 10 1.1 3-2.1 6.5-2.1 10-1.1v-15c-3.5-.9-7-.9-10 1.5zm0 0v14"/></svg></a><a class="lab-link" href="./en.html#project-ros">Full project & photos<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="lab-link" href="https://github.com/Hobert/robotics-embedded-portfolio/tree/main/projects/ros-mobile-robot" target="_blank" rel="noopener noreferrer">Project repository<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></template><template id="ex-pc" data-name="Computer" data-n="06" data-summary="Research, portfolio & CV"><div class="lab-books"><a href="./en.html#read-portfolio-1"><img src="./assets/pages/portfolio-1-sm.webp" alt=""><span><b>Engineering Portfolio</b><small>PDF · 8 pages</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#read-profile-1"><img src="./assets/pages/profile-1-sm.webp" alt=""><span><b>Profile & Internship</b><small>PPT · 5 pages</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#read-projects-1"><img src="./assets/pages/projects-1-sm.webp" alt=""><span><b>Project Presentations</b><small>PPT · 6 pages</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <a class="lab-link" href="./docs/hongbo-xiao.pdf">CV · PDF (Chinese)<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6c-1 0-2 1-2 2v16c0 1 1 2 2 2h12c1 0 2-1 2-2V8zm0 0v6h6M8 12h8M8 16h6"/></svg></a>
+      <a class="lab-link" href="./research-en.html#energy">Paper · Energy & Fuels<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="lab-link" href="./research-en.html#rsc">Paper · RSC Advances<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a class="lab-link" href="./research-en.html#patent">Patent application · Composite separator<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></template><template id="ex-awards" data-name="Awards" data-n="07" data-summary="Honors & certificates"><div class="lab-prizes"><a href="./en.html#certificate-22"><img alt="" src="./assets/certificates/22-sm.webp"><b>National first prize</b>China Robot and AI Competition<small>AI innovation · Team lead</small></a><a href="./en.html#certificate-18"><img alt="" src="./assets/certificates/18-sm.webp"><b>National second prize</b>National Optoelectronic Design Competition<small>Creative design · Team lead</small></a><a href="./en.html#certificate-10"><img alt="" src="./assets/certificates/10-sm.webp"><b>Guangdong first prize</b>National Undergraduate Electronics Design Contest<small>Undergraduate · Team lead</small></a><a href="./en.html#certificate-02"><img alt="" src="./assets/certificates/02-sm.webp"><b>National second prize</b>China Robot and AI Competition<small>Autonomous navigation · Team member</small></a></div>
+      <a class="lab-link" href="./en.html#awards">All honors & certificates<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></template>
+<template id="study-template">
+    <dialog class="study-pane" aria-labelledby="study-heading">
+      <div class="study-header">
+        <h2 id="study-heading">Research</h2>
+        <div role="navigation" aria-label="Research sections" class="rs-nav"><a href="#energy" aria-current="location">Lead paper</a><a href="#morphology">Microscopy</a><a href="#cycling">Cycling</a><a href="#rsc">Collaboration</a><a href="#patent">Patent</a></div>
+        <a class="study-pop" href="./research-en.html" target="_blank" rel="noopener" aria-label="Open in new tab" title="Open in new tab"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        <button class="round study-close" autofocus aria-label="Close research"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      </div>
+      <div class="study-body" tabindex="0" role="region" aria-label="Research details">  <section id="energy" class="rs-hero">
+    <div class="wrap">
+      <div class="rs-lead">
+        <div>
+          <div class="eyebrow">Hongbo Xiao / Research</div>
+          <h2 class="rs-headline">Lithium–sulfur battery separators</h2>
+          <p class="rs-intro">Porous ZIF-8 in polyacrylonitrile fibers limits polysulfide migration toward the anode and improves flame resistance.</p>
+          <div class="rs-meta"><b>Energy & Fuels</b><time datetime="2026-07-08">2026.07.08</time><span>First author</span></div>
+      <h2 class="rs-title" lang="en"><a href="https://doi.org/10.1021/acs.energyfuels.6c01574" target="_blank" rel="noopener noreferrer">ZIF-8-Functionalized Flame-Retardant and Elastic PAN Separator for High-Safety Lithium–Sulfur Batteries <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
+      <p class="rs-credit"><strong>My contribution</strong>Membrane preparation, performance testing and manuscript writing.</p>
+      <details class="rs-citation">
+        <summary>Authors and publication details<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p lang="en"><b>Hongbo Xiao</b>, Jianxian Li, Fumiao Liu, Xiaoxin Dou, Kaiyue Li, Zhoujun Pang, Jinsheng He, Tinglan Zeng, Tianyu Zeng, Yuanzheng Luo</p>
+        <p>Energy & Fuels · 2026, 40 (29), 16075–16087</p>
+        <a href="https://doi.org/10.1021/acs.energyfuels.6c01574" target="_blank" rel="noopener noreferrer">DOI 10.1021/acs.energyfuels.6c01574 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </details>
+          <div class="rs-actions"><a class="rs-primary" href="https://doi.org/10.1021/acs.energyfuels.6c01574" target="_blank" rel="noopener noreferrer">Read paper <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#cycling">Explore cycling data <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        </div>
+        <figure class="rs-art">
+          <a class="rs-img " href="./assets/research/abstract.jpg" data-figure="Graphical abstract" aria-haspopup="dialog" aria-label="Enlarge · Graphical abstract"><img src="./assets/research/abstract.jpg" width="664" height="459" alt="PAN@ZIF-8 mechanism, membrane sample, and pouch and coin cell performance at 0.2 C"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+          <figcaption><b>Graphical abstract</b><span>Energy & Fuels · 2026</span></figcaption>
+        </figure>
+      </div>
+      <dl class="rs-stats">
+        <div><dt>Initial discharge capacity · 0.2 C</dt><dd>1,154.84 <small>mAh g⁻¹</small></dd></div>
+        <div><dt>Coulombic efficiency at 100 cycles · 0.2 C</dt><dd>&gt;98.3<small>%</small></dd></div>
+        <div><dt>Separator tensile strength</dt><dd>12 <small>MPa</small></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="wrap rs-block rs-method" id="morphology">
+    <div class="rs-copy">
+      <div class="eyebrow">01 / Morphology</div>
+      <h2>Morphology and fabrication</h2>
+      <p>ZIF-8 particles are dispersed in a polyacrylonitrile (PAN) solution before electrospinning the composite mat. SEM images show the fibers and particles, while elemental maps locate zinc and other elements.</p>
+      <p>The micropores in ZIF-8 act as a sieve, while zinc sites bind polysulfides. Together they suppress the shuttle effect.</p>
+      <a class="rs-img rs-fabrication" href="./assets/research/fabrication.png" data-figure="Fabrication · Fig. 1a–c" aria-haspopup="dialog" aria-label="Enlarge · Fabrication · Fig. 1a–c"><img loading="lazy" src="./assets/research/fabrication.png" alt="Separator fabrication"><span>Fabrication · Fig. 1a–c <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+    </div>
+    <div class="rs-gallery">
+      <figure id="rs-sem-0">
+        <a class="rs-img " href="./assets/research/sem-network.png" data-figure="Fig. 1g · Fiber network in the composite separator · 5 μm" aria-haspopup="dialog" aria-label="Enlarge · Fig. 1g · Fiber network in the composite separator · 5 μm"><img src="./assets/research/sem-network.png" loading="lazy" alt="Fiber network in the composite separator"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+        <figcaption><b>Fig. 1g</b><span>Fiber network in the composite separator</span><small>5 μm</small></figcaption>
+      </figure><figure id="rs-sem-1" hidden>
+        <a class="rs-img " href="./assets/research/sem-link.png" data-figure="Fig. 1h · A closer view of PAN@ZIF-8 fiber junctions · 500 nm" aria-haspopup="dialog" aria-label="Enlarge · Fig. 1h · A closer view of PAN@ZIF-8 fiber junctions · 500 nm"><img src="./assets/research/sem-link.png" loading="lazy" alt="A closer view of PAN@ZIF-8 fiber junctions"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+        <figcaption><b>Fig. 1h</b><span>A closer view of PAN@ZIF-8 fiber junctions</span><small>500 nm</small></figcaption>
+      </figure><figure id="rs-sem-2" hidden>
+        <a class="rs-img " href="./assets/research/sem-pan.png" data-figure="Fig. 1f · PAN fibers without ZIF-8 · 500 nm" aria-haspopup="dialog" aria-label="Enlarge · Fig. 1f · PAN fibers without ZIF-8 · 500 nm"><img src="./assets/research/sem-pan.png" loading="lazy" alt="PAN fibers without ZIF-8"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+        <figcaption><b>Fig. 1f</b><span>PAN fibers without ZIF-8</span><small>500 nm</small></figcaption>
+      </figure><figure id="rs-sem-3" hidden>
+        <a class="rs-img " href="./assets/research/sem-pp.png" data-figure="Fig. 1e · Polypropylene separator used as a control · 20 μm" aria-haspopup="dialog" aria-label="Enlarge · Fig. 1e · Polypropylene separator used as a control · 20 μm"><img src="./assets/research/sem-pp.png" loading="lazy" alt="Polypropylene separator used as a control"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+        <figcaption><b>Fig. 1e</b><span>Polypropylene separator used as a control</span><small>20 μm</small></figcaption>
+      </figure><figure id="rs-sem-4" hidden>
+        <a class="rs-img " href="./assets/research/sem-zif.png" data-figure="Fig. 1d · Surface morphology of ZIF-8 particles · 2 μm" aria-haspopup="dialog" aria-label="Enlarge · Fig. 1d · Surface morphology of ZIF-8 particles · 2 μm"><img src="./assets/research/sem-zif.png" loading="lazy" alt="Surface morphology of ZIF-8 particles"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+        <figcaption><b>Fig. 1d</b><span>Surface morphology of ZIF-8 particles</span><small>2 μm</small></figcaption>
+      </figure><figure id="rs-sem-5" hidden>
+        <a class="rs-img " href="./assets/research/eds.png" data-figure="Fig. 1i · Elemental maps of Zn, C, N and O" aria-haspopup="dialog" aria-label="Enlarge · Fig. 1i · Elemental maps of Zn, C, N and O"><img src="./assets/research/eds.png" loading="lazy" alt="Elemental maps of Zn, C, N and O"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></a>
+        <figcaption><b>Fig. 1i</b><span>Elemental maps of Zn, C, N and O</span></figcaption>
+      </figure>
+      <div class="rs-tray" role="group" aria-label="Choose a micrograph">
+        <button type="button" aria-controls="rs-sem-0" aria-pressed="true"><img src="./assets/research/sem-network.png" loading="lazy" alt="">PAN@ZIF-8</button><button type="button" aria-controls="rs-sem-1" aria-pressed="false"><img src="./assets/research/sem-link.png" loading="lazy" alt="">Junctions</button><button type="button" aria-controls="rs-sem-2" aria-pressed="false"><img src="./assets/research/sem-pan.png" loading="lazy" alt="">PAN</button><button type="button" aria-controls="rs-sem-3" aria-pressed="false"><img src="./assets/research/sem-pp.png" loading="lazy" alt="">PP</button><button type="button" aria-controls="rs-sem-4" aria-pressed="false"><img src="./assets/research/sem-zif.png" loading="lazy" alt="">ZIF-8</button><button type="button" aria-controls="rs-sem-5" aria-pressed="false"><img src="./assets/research/eds.png" loading="lazy" alt="">EDS</button>
+      </div>
+      <a class="rs-source" href="https://doi.org/10.1021/acs.energyfuels.6c01574" target="_blank" rel="noopener noreferrer">Image source · H. Xiao et al., Energy & Fuels (2026) <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+  </section>
+  <section class="rs-block rs-data" id="cycling">
+    <div class="wrap">
+      <div class="eyebrow">02 / Electrochemistry</div>
+      <div class="rs-section-title"><h2>Cycling performance</h2>
+        <a class="rs-img " href="./assets/research/cycling.png" data-figure="View original · Fig. 3d" aria-haspopup="dialog" aria-label="Enlarge · View original · Fig. 3d">View original · Fig. 3d <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></a>
+      </div>
+      <p>At 0.1 C, the paper compares discharge capacity for cells with three separators. It reports 642.67 mAh g⁻¹ at cycle 100 for the PAN@ZIF-8 cell.</p>
+      <figure class="rs-chart" data-samples='[[970,910,860,790,790,750,740,730,700,650,600,610,630,620,620,610,590,600,580,570],[860,830,740,710,680,640,630,610,590,570,550,540,540,540,530,520,520,510,500,500],[570,540,510,500,490,490,480,470,470,460,460,470,470,470,460,460,460,460,460,440]]' data-cycles='[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200]'>
+    <div class="rs-legend-head">
+      <span>Discharge capacity · mAh g⁻¹ · 0.1 C</span>
+      <strong>Cycle <output for="rs-cycle">100</output></strong>
+    </div>
+    <div class="rs-legend" role="group" aria-label="Toggle series">
+      <button class="rs-s0" aria-pressed="true"><span>PAN@ZIF-8</span><b>≈ 650</b></button><button class="rs-s1" aria-pressed="true"><span>PAN</span><b>≈ 570</b></button><button class="rs-s2" aria-pressed="true"><span>PP</span><b>≈ 460</b></button>
+    </div>
+    <div class="rs-plot">
+      <div class="rs-grid" style="top:100%"><span>400</span></div><div class="rs-grid" style="top:85.71428571428571%"><span>500</span></div><div class="rs-grid" style="top:71.42857142857143%"><span>600</span></div><div class="rs-grid" style="top:57.142857142857146%"><span>700</span></div><div class="rs-grid" style="top:42.857142857142854%"><span>800</span></div><div class="rs-grid" style="top:28.571428571428573%"><span>900</span></div><div class="rs-grid" style="top:14.285714285714286%"><span>1000</span></div><div class="rs-grid" style="top:0%"><span>1100</span></div>
+      <span class="rs-x" style="left:0%">10</span><span class="rs-x" style="left:21.05263157894737%">50</span><span class="rs-x" style="left:47.36842105263158%">100</span><span class="rs-x" style="left:73.6842105263158%">150</span><span class="rs-x" style="left:100%">200</span>
+      <div class="rs-cursor" style="left:47.36842105263158%"></div>
+      <div class="rs-line rs-s0">
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline points="0,18.571428571428573 5.2631578947368425,27.142857142857142 10.526315789473685,34.285714285714285 15.789473684210526,44.285714285714285 21.05263157894737,44.285714285714285 26.31578947368421,50 31.57894736842105,51.42857142857143 36.8421052631579,52.857142857142854 42.10526315789474,57.142857142857146 47.36842105263158,64.28571428571429 52.63157894736842,71.42857142857143 57.89473684210526,70 63.1578947368421,67.14285714285714 68.42105263157895,68.57142857142857 73.6842105263158,68.57142857142857 78.94736842105263,70 84.21052631578948,72.85714285714286 89.47368421052632,71.42857142857143 94.73684210526316,74.28571428571429 100,75.71428571428571" stroke="currentColor" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <i style="left:0%;top:18.571428571428573%"></i><i style="left:5.2631578947368425%;top:27.142857142857142%"></i><i style="left:10.526315789473685%;top:34.285714285714285%"></i><i style="left:15.789473684210526%;top:44.285714285714285%"></i><i style="left:21.05263157894737%;top:44.285714285714285%"></i><i style="left:26.31578947368421%;top:50%"></i><i style="left:31.57894736842105%;top:51.42857142857143%"></i><i style="left:36.8421052631579%;top:52.857142857142854%"></i><i style="left:42.10526315789474%;top:57.142857142857146%"></i><i style="left:47.36842105263158%;top:64.28571428571429%" class="selected"></i><i style="left:52.63157894736842%;top:71.42857142857143%"></i><i style="left:57.89473684210526%;top:70%"></i><i style="left:63.1578947368421%;top:67.14285714285714%"></i><i style="left:68.42105263157895%;top:68.57142857142857%"></i><i style="left:73.6842105263158%;top:68.57142857142857%"></i><i style="left:78.94736842105263%;top:70%"></i><i style="left:84.21052631578948%;top:72.85714285714286%"></i><i style="left:89.47368421052632%;top:71.42857142857143%"></i><i style="left:94.73684210526316%;top:74.28571428571429%"></i><i style="left:100%;top:75.71428571428571%"></i>
+      </div><div class="rs-line rs-s1">
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline points="0,34.285714285714285 5.2631578947368425,38.57142857142857 10.526315789473685,51.42857142857143 15.789473684210526,55.714285714285715 21.05263157894737,60 26.31578947368421,65.71428571428571 31.57894736842105,67.14285714285714 36.8421052631579,70 42.10526315789474,72.85714285714286 47.36842105263158,75.71428571428571 52.63157894736842,78.57142857142857 57.89473684210526,80 63.1578947368421,80 68.42105263157895,80 73.6842105263158,81.42857142857143 78.94736842105263,82.85714285714286 84.21052631578948,82.85714285714286 89.47368421052632,84.28571428571429 94.73684210526316,85.71428571428571 100,85.71428571428571" stroke="currentColor" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <i style="left:0%;top:34.285714285714285%"></i><i style="left:5.2631578947368425%;top:38.57142857142857%"></i><i style="left:10.526315789473685%;top:51.42857142857143%"></i><i style="left:15.789473684210526%;top:55.714285714285715%"></i><i style="left:21.05263157894737%;top:60%"></i><i style="left:26.31578947368421%;top:65.71428571428571%"></i><i style="left:31.57894736842105%;top:67.14285714285714%"></i><i style="left:36.8421052631579%;top:70%"></i><i style="left:42.10526315789474%;top:72.85714285714286%"></i><i style="left:47.36842105263158%;top:75.71428571428571%" class="selected"></i><i style="left:52.63157894736842%;top:78.57142857142857%"></i><i style="left:57.89473684210526%;top:80%"></i><i style="left:63.1578947368421%;top:80%"></i><i style="left:68.42105263157895%;top:80%"></i><i style="left:73.6842105263158%;top:81.42857142857143%"></i><i style="left:78.94736842105263%;top:82.85714285714286%"></i><i style="left:84.21052631578948%;top:82.85714285714286%"></i><i style="left:89.47368421052632%;top:84.28571428571429%"></i><i style="left:94.73684210526316%;top:85.71428571428571%"></i><i style="left:100%;top:85.71428571428571%"></i>
+      </div><div class="rs-line rs-s2">
+        <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <polyline points="0,75.71428571428571 5.2631578947368425,80 10.526315789473685,84.28571428571429 15.789473684210526,85.71428571428571 21.05263157894737,87.14285714285714 26.31578947368421,87.14285714285714 31.57894736842105,88.57142857142857 36.8421052631579,90 42.10526315789474,90 47.36842105263158,91.42857142857143 52.63157894736842,91.42857142857143 57.89473684210526,90 63.1578947368421,90 68.42105263157895,90 73.6842105263158,91.42857142857143 78.94736842105263,91.42857142857143 84.21052631578948,91.42857142857143 89.47368421052632,91.42857142857143 94.73684210526316,91.42857142857143 100,94.28571428571429" stroke="currentColor" fill="none" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <i style="left:0%;top:75.71428571428571%"></i><i style="left:5.2631578947368425%;top:80%"></i><i style="left:10.526315789473685%;top:84.28571428571429%"></i><i style="left:15.789473684210526%;top:85.71428571428571%"></i><i style="left:21.05263157894737%;top:87.14285714285714%"></i><i style="left:26.31578947368421%;top:87.14285714285714%"></i><i style="left:31.57894736842105%;top:88.57142857142857%"></i><i style="left:36.8421052631579%;top:90%"></i><i style="left:42.10526315789474%;top:90%"></i><i style="left:47.36842105263158%;top:91.42857142857143%" class="selected"></i><i style="left:52.63157894736842%;top:91.42857142857143%"></i><i style="left:57.89473684210526%;top:90%"></i><i style="left:63.1578947368421%;top:90%"></i><i style="left:68.42105263157895%;top:90%"></i><i style="left:73.6842105263158%;top:91.42857142857143%"></i><i style="left:78.94736842105263%;top:91.42857142857143%"></i><i style="left:84.21052631578948%;top:91.42857142857143%"></i><i style="left:89.47368421052632%;top:91.42857142857143%"></i><i style="left:94.73684210526316%;top:91.42857142857143%"></i><i style="left:100%;top:94.28571428571429%"></i>
+      </div>
+    </div>
+    <input aria-label="Select cycle number" id="rs-cycle" type="range" min="0" max="19" step="1" value="9">
+    <p class="rs-drag">Drag to select a cycle. Select a series to show or hide it.</p>
+    <figcaption>Values estimated every 10 cycles from cycle 10 to 200 in Fig. 3d, Energy & Fuels. Reading uncertainty is typically ±25 mAh g⁻¹ and up to ±55 mAh g⁻¹ locally. Lines guide the eye. Refer to the paper for exact values.</figcaption>
+  </figure>
+    </div>
+  </section>
+  <section class="wrap rs-block rs-pair" id="rsc">
+    <div class="rs-copy">
+      <div class="eyebrow">03 / Collaboration</div>
+      <h2>Sodium alginate and MXene dispersion</h2>
+      <div class="rs-meta"><b>RSC Advances</b><time datetime="2026-07-20">2026.07.20</time><span>Seventh author</span></div>
+      <h3 class="rs-title" lang="en"><a href="https://doi.org/10.1039/D6RA03998G" target="_blank" rel="noopener noreferrer">Sodium alginate regulated MXene dispersion in electrospun PVA networks for flame resistant lithium–sulfur battery separators <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+      <p class="rs-credit"><strong>My contribution</strong>I helped prepare resources for the experiments.</p>
+      <details class="rs-citation">
+        <summary>Authors and publication details<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <p lang="en">Tinglan Zeng, Jianxian Li, Fumiao Liu, Xiaoxin Dou, Tianyu Zeng, Qian Wu, <b>Hongbo Xiao</b>, Zhoujun Pang, Kaiyue Li</p>
+        <p>RSC Advances · 2026, 16 (38), 41765–41775</p>
+        <a href="https://doi.org/10.1039/D6RA03998G" target="_blank" rel="noopener noreferrer">DOI 10.1039/D6RA03998G <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </details>
+      <p>The team used sodium alginate to limit MXene sheet stacking in electrospun poly(vinyl alcohol) (PVA) fibers, producing a flame-resistant separator.</p>
+      <p>Over 200 cycles, capacity declined by an average of 0.143% per cycle and coulombic efficiency stayed above 99%.</p>
+      <div class="rs-actions"><a class="rs-primary" href="https://doi.org/10.1039/D6RA03998G" target="_blank" rel="noopener noreferrer">Read paper <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13384106/" target="_blank" rel="noopener noreferrer">Open full text <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </div>
+    <figure class="rs-diagram"><svg viewBox="0 0 530 344" role="img" aria-label="Stacked MXene disperses in PVA fibers">
+    <defs>
+      <linearGradient id="sheet"><stop stop-color="#107d91"/><stop offset=".75" stop-color="#41d3c2"/><stop offset="1" stop-color="#a1edeb"/></linearGradient>
+      <linearGradient id="strand" x2="0" y2="1"><stop stop-color="#4d7ccd"/><stop offset=".5" stop-color="#a0c4fc"/><stop offset="1" stop-color="#527fdd"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+      <g id="flake">
+    <path d="M0 0 77 -23 147 0 70 23Z" fill="url(#sheet)" stroke="#126685"/>
+    <path d="M0 0v5l70 23 77 -23V0L70 23Z" fill="#08516c"/>
+    <circle cx="18" cy="0" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="33" cy="-4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="48" cy="-8" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="63" cy="-12" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="78" cy="-16" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="30" cy="4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="45" cy="0" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="60" cy="-4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="75" cy="-8" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="90" cy="-12" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="42" cy="8" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="57" cy="4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="72" cy="0" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="87" cy="-4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="102" cy="-8" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="54" cy="12" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="69" cy="8" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="84" cy="4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="99" cy="0" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="114" cy="-4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="66" cy="16" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="81" cy="12" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="96" cy="8" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="111" cy="4" r="1.55" fill="#ccfaff" opacity=".8"/><circle cx="126" cy="0" r="1.55" fill="#ccfaff" opacity=".8"/>
+  </g>
+    </defs>
+    <g fill="none" stroke="url(#strand)" stroke-width="8" stroke-linecap="round">
+      <path opacity=".36" d="M290 236 Q414 90 500 50"/><path opacity=".36" d="M299 212 Q414 116 496 81"/><path opacity=".36" d="M308 188 Q414 142 492 112"/><path opacity=".36" d="M317 164 Q414 168 488 143"/><path opacity=".36" d="M326 140 Q414 194 484 174"/><path opacity=".36" d="M335 116 Q414 220 480 205"/><path opacity=".36" d="M344 92 Q414 246 476 236"/><path opacity=".36" d="M353 68 Q414 272 472 267"/>
+    </g>
+    <ellipse cx="109" cy="221" rx="68" ry="17" fill="#083e62" filter="url(#soft)" opacity=".17"/>
+    <use href="#flake" transform="translate(36 186)"/><use href="#flake" transform="translate(36 172)"/><use href="#flake" transform="translate(36 158)"/><use href="#flake" transform="translate(36 144)"/><use href="#flake" transform="translate(36 130)"/>
+    <path d="M206 151h54l-9 -9m9 9 -9 9" fill="none" stroke="#165bea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="17" text-anchor="middle" fill="#204571" font-weight="700">
+      <text x="232" y="133" fill="#165bea">+ SA</text>
+      <text x="110" y="294">Stacked MXene</text>
+      <text x="393" y="294">Dispersed in PVA</text>
+    </g>
+    <g transform="translate(326 225) rotate(6 68 0) scale(.94)">
+      <use href="#flake"/>
+      <path d="M-12 -6q13 -17 34 0t33 1T94 -4t43 -3" fill="none" stroke="#1260ef" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="-14" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="26" cy="-4" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="52" cy="-4" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="78" cy="-12" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="104" cy="0" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="130" cy="-2" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/>
+    </g><g transform="translate(285 155) rotate(-9 68 0) scale(.94)">
+      <use href="#flake"/>
+      <path d="M-12 -6q13 -17 34 0t33 1T94 -4t43 -3" fill="none" stroke="#1260ef" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="-14" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="26" cy="-4" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="52" cy="-4" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="78" cy="-12" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="104" cy="0" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="130" cy="-2" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/>
+    </g><g transform="translate(346 85) rotate(4 68 0) scale(.94)">
+      <use href="#flake"/>
+      <path d="M-12 -6q13 -17 34 0t33 1T94 -4t43 -3" fill="none" stroke="#1260ef" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="0" cy="-14" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="26" cy="-4" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="52" cy="-4" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="78" cy="-12" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="104" cy="0" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/><circle cx="130" cy="-2" r="5" fill="#165bea" stroke="white" stroke-width="1.3"/>
+    </g>
+    <g fill="none" stroke="url(#strand)" stroke-width="7" stroke-linecap="round" opacity=".74">
+      <path d="M288 205Q360 257 490 138M331 69Q393 107 446 247M285 112Q420 143 495 50"/>
+    </g>
+    <text x="265" y="329" text-anchor="middle" font-size="15" font-weight="600" fill="#165bea">SA · Sodium alginate</text>
+  </svg>
+      <figcaption>Schematic of alginate-mediated dispersion</figcaption>
+    </figure>
+  </section>
+  <section id="patent" class="rs-block">
+    <div class="wrap rs-pair">
+      <div class="rs-copy">
+        <div class="eyebrow">04 / Patent application</div>
+        <h2>MOF-doped lithium–sulfur battery separator</h2>
+        <p class="rs-status">Published patent application · CN121965059A</p>
+        <h3 class="rs-title">A MOF-doped separator for lithium–sulfur batteries, its preparation method and application</h3>
+        <dl class="rs-record">
+          <div><dt>Inventors</dt><dd>Yuanzheng Luo, <b>Hongbo Xiao</b>, Zhoujun Pang</dd></div>
+          <div><dt>Applicant</dt><dd>Guangdong Ocean University</dd></div>
+          <div><dt>Filed</dt><dd>2026.02.12</dd></div>
+          <div><dt>Published</dt><dd>2026.05.01</dd></div>
+        </dl>
+        <p>The two faces of the separator serve different purposes. Channels on the cathode side facilitate ion transport, while the anode side helps capture polysulfides.</p>
+        <div class="rs-actions"><a class="rs-primary" href="https://patents.google.com/patent/CN121965059A/en" target="_blank" rel="noopener noreferrer">Published application <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <figure class="rs-diagram rs-patent">
+        <svg viewBox="0 0 520 342" role="img" aria-label="Three layers of Ketjenblack, PAN and ZIF-8">
+    <defs>
+      <pattern id="pores" width="21" height="15" patternUnits="userSpaceOnUse" patternTransform="skewY(-19)">
+        <ellipse cx="10" cy="8" rx="5.3" ry="3.1" fill="#88c5ee"/>
+        <ellipse cx="10" cy="7" rx="5" ry="3" fill="#0b1d38"/>
+      </pattern>
+      <pattern id="mesh" width="80" height="45" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+        <path d="M80 0 Q0 0 0 0" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M0 37 Q23 11 80 17" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M80 29 Q46 22 0 34" fill="none" stroke="#c5e7ff" stroke-width="1.5"/><path d="M0 21 Q69 33 80 6" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M80 13 Q12 44 0 23" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M0 5 Q35 9 80 40" fill="none" stroke="#c5e7ff" stroke-width="1.5"/><path d="M80 42 Q58 20 0 12" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M0 34 Q1 31 80 29" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M80 26 Q24 42 0 1" fill="none" stroke="#c5e7ff" stroke-width="1.5"/><path d="M0 18 Q47 7 80 18" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M80 10 Q70 18 0 35" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M0 2 Q13 29 80 7" fill="none" stroke="#c5e7ff" stroke-width="1.5"/><path d="M80 39 Q36 40 0 24" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M0 31 Q59 5 80 41" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M80 23 Q2 16 0 13" fill="none" stroke="#c5e7ff" stroke-width="1.5"/><path d="M0 15 Q25 27 80 30" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M80 7 Q48 38 0 2" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M0 44 Q71 3 80 19" fill="none" stroke="#c5e7ff" stroke-width="1.5"/><path d="M80 36 Q14 14 0 36" fill="none" stroke="#5798d7" stroke-width="1.5"/><path d="M0 28 Q37 25 80 8" fill="none" stroke="#ecfaff" stroke-width="1.5"/><path d="M80 20 Q60 36 0 25" fill="none" stroke="#c5e7ff" stroke-width="1.5"/>
+      </pattern>
+      <pattern id="crystals" width="19" height="15" patternUnits="userSpaceOnUse" patternTransform="skewY(13)">
+        <path d="M1 7 6 1H14L18 7 13 14H6Z" fill="#047d84"/>
+        <path d="M1 7 6 1H14L11 7Z" fill="#b9ffeb"/>
+        <path d="M14 1 18 7 13 14 11 7Z" fill="#60dfc6"/>
+        <path d="M1 7H11L13 14H6Z" fill="#0eb5ac"/>
+      </pattern>
+      <filter id="cast" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+      <linearGradient id="side-0"><stop stop-color="#315683"/><stop offset=".46" stop-color="#132c49"/><stop offset=".461" stop-color="#315683"/><stop offset="1" stop-color="#132c49"/></linearGradient><linearGradient id="side-1"><stop stop-color="#91ceff"/><stop offset=".46" stop-color="#3b8bdd"/><stop offset=".461" stop-color="#91ceff"/><stop offset="1" stop-color="#3b8bdd"/></linearGradient><linearGradient id="side-2"><stop stop-color="#43cfbb"/><stop offset=".46" stop-color="#00827f"/><stop offset=".461" stop-color="#43cfbb"/><stop offset="1" stop-color="#00827f"/></linearGradient>
+    </defs>
+    <path d="M42 0 230 -64 390 -6 202 58Z" transform="translate(0 265)" fill="#176284" opacity=".17" filter="url(#cast)"/>
+    <path d="M42 83v168M390 77v168M202 135v174M230 16v168" stroke="#5583a6" stroke-width="1.4" stroke-dasharray="3 6" opacity=".65"/>
+    <g transform="translate(0 248)" data-material="2" class="">
+      <path d="M42 0v13l160 58 188 -64V-6l-188 64Z" fill="url(#side-2)" stroke="#00827f" stroke-width=".6"/>
+      <path d="M42 0 230 -64 390 -6 202 58Z" fill="#43cfbb" stroke="#00827f" stroke-width="1"/>
+      <path d="M42 0 230 -64 390 -6 202 58Z" fill="url(#crystals)"/>
+      <path d="M287 -4H374l24 -22h32" fill="none" stroke="#fafdff" stroke-width="4"/>
+      <path d="M287 -4H374l24 -22h32" fill="none" stroke="#00827f" stroke-width="1.6"/>
+      <circle cx="287" cy="-4" r="5" fill="#00827f" stroke="white" stroke-width="2"/>
+      <text x="435" y="-20" font-size="19" font-weight="800" fill="#132f50">ZIF-8</text>
+    </g><g transform="translate(0 164)" data-material="1" class="">
+      <path d="M42 0v13l160 58 188 -64V-6l-188 64Z" fill="url(#side-1)" stroke="#3b8bdd" stroke-width=".6"/>
+      <path d="M42 0 230 -64 390 -6 202 58Z" fill="#91ceff" stroke="#3b8bdd" stroke-width="1"/>
+      <path d="M42 0 230 -64 390 -6 202 58Z" fill="url(#mesh)"/>
+      <path d="M287 -4H374l24 -22h32" fill="none" stroke="#fafdff" stroke-width="4"/>
+      <path d="M287 -4H374l24 -22h32" fill="none" stroke="#3b8bdd" stroke-width="1.6"/>
+      <circle cx="287" cy="-4" r="5" fill="#3b8bdd" stroke="white" stroke-width="2"/>
+      <text x="435" y="-20" font-size="19" font-weight="800" fill="#132f50">PAN</text>
+    </g><g transform="translate(0 80)" data-material="0" class="active">
+      <path d="M42 0v13l160 58 188 -64V-6l-188 64Z" fill="url(#side-0)" stroke="#132c49" stroke-width=".6"/>
+      <path d="M42 0 230 -64 390 -6 202 58Z" fill="#315683" stroke="#132c49" stroke-width="1"/>
+      <path d="M42 0 230 -64 390 -6 202 58Z" fill="url(#pores)"/>
+      <path d="M287 -4H374l24 -22h32" fill="none" stroke="#fafdff" stroke-width="4"/>
+      <path d="M287 -4H374l24 -22h32" fill="none" stroke="#132c49" stroke-width="1.6"/>
+      <circle cx="287" cy="-4" r="5" fill="#132c49" stroke="white" stroke-width="2"/>
+      <text x="435" y="-20" font-size="19" font-weight="800" fill="#132f50">KB</text>
+    </g>
+  </svg>
+        <figcaption>Exploded view · not to scale</figcaption>
+        <div class="rs-layers" role="group" aria-label="Choose a layer">
+          <button aria-controls="rs-layer-0" aria-pressed="true">KB</button><button aria-controls="rs-layer-1" aria-pressed="false">PAN</button><button aria-controls="rs-layer-2" aria-pressed="false">ZIF-8</button>
+        </div>
+        <div aria-live="polite"><p id="rs-layer-0"><strong>Conductive carbon layer</strong>A picosecond laser cuts an array of vertical channels into cathode-facing Ketjenblack to shorten ion transport paths.</p><p id="rs-layer-1" hidden><strong>Nanofiber support</strong>An electrospun polyacrylonitrile mat supports the Ketjenblack and ZIF-8 coatings on opposite faces.</p><p id="rs-layer-2" hidden><strong>Metal–organic framework</strong>The anode-facing ZIF-8 coating merges with PAN at the interface, forming a transition layer that helps limit polysulfide migration.</p></div>
+      </figure>
+    </div>
+  </section>
+</div>
+      <dialog class="rs-viewer" aria-labelledby="rs-caption">
+  <div class="rs-toolbar"><div><b id="rs-caption" aria-live="polite"></b><a class="rs-source" href="https://doi.org/10.1021/acs.energyfuels.6c01574" target="_blank" rel="noopener noreferrer">H. Xiao et al. · Energy & Fuels (2026) <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div><button class="round" autofocus aria-label="Close" data-close><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <a hidden class="rs-figure-fallback" target="_blank" rel="noopener noreferrer">Image unavailable. Open original <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div class="paper-scroll">
+    <div class="paper-track">
+      <img class="adjacent paper-prev" alt=""><img class="reader-paper" alt="" draggable="false"><img class="adjacent paper-next" alt="">
+    </div>
+  </div>
+  <div class="rs-toolbar">
+    <button class="round" aria-label="Previous image" data-turn="-1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <div class="rs-zoom">
+      <button class="round" data-zoom="-1" aria-label="Zoom out"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button>
+      <button class="zoom-level" data-zoom="0" title="Reset zoom">100%</button>
+      <button class="round" data-zoom="1" aria-label="Zoom in"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button>
+    </div>
+    <button class="round" aria-label="Next image" data-turn="1"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+    </dialog>
+  </template>
+<script defer src="./assets/client.js?v=d1cfb6492b"></script><script defer src="./assets/model.js?v=ed00b66acb"></script>
 </body></html>
