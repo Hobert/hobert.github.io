@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>404 · 页面未找到 · Hobert</title>
+<style>
+:root{--bg:#f8fbff;--fg:#0e1728;--muted:#536075;--blue:#165bea;--card:white;--line:#d6e2f6}
+:root[data-theme=dark]{--bg:#081426;--fg:#edf5ff;--muted:#aec5df;--blue:#8dc4ff;--card:#10233d;--line:#234267}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:linear-gradient(#86a9ea10 1px,transparent 1px) center/36px 36px,linear-gradient(90deg,#86a9ea10 1px,transparent 1px) center/36px 36px,var(--bg);font-family:system-ui,"Microsoft YaHei",sans-serif;display:grid;min-height:100dvh;place-items:center}
+main{width:min(1050px,88vw);padding:48px 0}
+header{display:flex;align-items:center;gap:10px;font:800 27px system-ui;letter-spacing:-.05em}
+header svg{color:var(--blue)}article{margin:55px 0;display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center}
+h1{font-size:clamp(72px,10vw,133px);line-height:1;margin:0;letter-spacing:-.075em;color:var(--blue)}
+h2{margin:20px 0 0;font-size:clamp(22px,3vw,32px);letter-spacing:-.04em}
+p{line-height:1.75;color:var(--muted);margin:14px 0 27px}
+a,button{display:inline-flex;align-items:center;text-decoration:none;border-radius:9px;color:var(--fg);font-weight:600}
+a.home{background:#165bea;color:white;padding:13px 22px}
+button{border:1px solid var(--line);background:var(--card);padding:13px 18px;margin-left:10px;font:inherit;cursor:pointer}
+figure{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:0;padding:25px;box-shadow:0 15px 45px #0419400a}
+figcaption{font:13px monospace;letter-spacing:.07em;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+canvas{display:block;width:100%;margin:21px 0 6px;border-radius:10px}
+#road{height:85px;border-bottom:2px solid var(--line);position:relative}
+#road svg{position:absolute;bottom:-4px;width:82px;left:0}
+@media(max-width:725px){article{grid-template-columns:1fr;gap:36px;margin:35px 0 0}main{padding:25px 0}figure{padding:16px}h2{margin-top:13px}figcaption{font-size:11px}button,a.home{padding:11px 14px;font-size:14px}}
+</style></head>
+<body><main><header><svg viewBox="0 0 46 38" width="40" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2h10l-5.1 14h9.5l5.1-14h10L29 36H19l4.6-12.5h-9.5L9.5 36H0z"/><path d="M38.3 26H46l-3.6 10h-7.7z"/></svg>Hobert</header>
+<article><section><h1>404</h1><h2>没有找到这个页面</h2>
+<p>这条路走不通。轮腿车正在寻找回到主页的路线。</p>
+<a class="home" href="/">返回主页&#x3000;↗</a><button>重新寻路</button></section>
+<figure><figcaption><span>ROUTE / A*</span><span id="result">HOBERT</span></figcaption><canvas aria-label="轮腿车寻路示意" width="880" height="520"></canvas><div id="road"></div></figure></article>
+</main><script>// Apply the palette before the first paint. Only an explicit system preference follows the OS.
+;(()=>{
+  const root=document.documentElement,system=matchMedia('(prefers-color-scheme: dark)')
+  function apply(choice){
+    const mode=['dark','system'].includes(choice)?choice:'light'
+    const dark=mode==='system'?system.matches:mode==='dark'
+    root.dataset.appearance=mode
+    root.dataset.theme=dark?'dark':'light'
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#091424':'#ffffff')
+  }
+  function load(){
+    let saved
+    try{saved=localStorage.getItem('hobert.appearance')}catch(error){
+      if(error.name!=='SecurityError')throw error
+    }
+    apply(saved)
+  }
+  load()
+  window.addEventListener('storage',event=>{if(event.key===null||event.key==='hobert.appearance')load()})
+  window.addEventListener('pageshow',event=>{if(event.persisted)load()})
+  system.addEventListener('change',()=>apply(root.dataset.appearance))
+  document.addEventListener('hobert-theme',event=>{
+    apply(event.detail)
+    try{localStorage.setItem('hobert.appearance',root.dataset.appearance)}catch(error){
+      if(!['SecurityError','QuotaExceededError'].includes(error.name))throw error
+      // Session-only when persistent storage is blocked or full.
+    }
+  })
+})()
+
+;
+(function(){"use strict";function U(){const t=new Set;for(let e=0;e<9;e++)t.add(e*22+6);for(let e=4;e<13;e++)t.add(e*22+13);for(let e=0;e<5;e++)t.add(169+e);return{start:90,end:217,blocked:t}}function X({start:t,end:e,blocked:n}){const r=s=>Math.abs(s%22-e%22)+Math.abs(Math.floor(s/22)-Math.floor(e/22)),c=new Float64Array(286).fill(1/0),l=new Int32Array(286).fill(-1),i=new Set([t]),h=new Set;for(c[t]=0;i.size;){let s=-1,M=1/0;for(const a of i){const f=c[a]+r(a);(f<M||f===M&&r(a)<r(s))&&(M=f,s=a)}if(i.delete(s),h.add(s),s===e){const a=[];for(let f=e;f!==-1;f=l[f])a.push(f);return{path:a.reverse(),visited:[...h]}}for(const a of[s+1,s-22,s-1,s+22])a<0||a>=286||h.has(a)||n.has(a)||Math.abs(a%22-s%22)>1||c[s]+1>=c[a]||(c[a]=c[s]+1,l[a]=s,i.add(a))}return{path:[],visited:[...h]}}const y=Object.freeze({half:1.08,drive:Math.hypot(.955,1.216),follower:Math.hypot(2.035,1.628),radius:.824,tread:1.933,rest:2.844,low:1.86,high:3.76,reach:.84}),A=(t,e,n)=>Math.min(n,Math.max(e,t)),D=t=>(t=A(t,0,1),t*t*t*(10+t*(6*t-15))),K=180/Math.PI,{half:Q,drive:Y,follower:Z,radius:S,low:_,high:tt,reach:R,rest:T}=y,P=(t,e)=>({x:t,y:e}),et=t=>P(Q*t,0);function nt(t,e,n,o,r){const c=e.x-t.x,l=e.y-t.y,i=Math.hypot(c,l);if(i<Math.abs(n-o)+1e-8||i>n+o-1e-8)return null;const h=(i*i+n*n-o*o)/(2*i),s=r*Math.sqrt(n*n-h*h);return P(t.x+(c*h-l*s)/i,t.y+(l*h+c*s)/i)}function C(t,e){if(!Number.isFinite(t+e))return null;const n=P(t,-e),o=[];for(const r of[-1,1]){const c=et(r),l=nt(c,n,Y,Z,r);if(!l)return null;const i=Math.atan2(l.y,l.x-c.x),h=Math.atan2(n.y-l.y,n.x-l.x),s=Math.atan2(-l.y,(l.x-c.x)*r)*K;o.push({base:c,knee:l,angle:s,a:i,b:h})}return{arms:o,x:t,h:e,foot:n,left:o[0].angle,right:o[1].angle}}const L=t=>t&&t.arms.every(e=>e.angle>=24&&e.angle<=84);function O(t=0,e=T){if(!Number.isFinite(t)||!Number.isFinite(e))return O();const n=A(e,_,tt);let o=A(t,-R,R),r=C(o,n);if(!L(r)){let c=0,l=o;for(let i=0;i<26;i++){const h=(c+l)/2;L(C(h,n))?c=h:l=h}o=c,r=C(o,n)}return{...r,limited:Math.abs(e-n)>1e-6||Math.abs(t-o)>1e-6}}const ot=(t=0,e=T,n=0,o=0,r=0)=>({...O(t,e),pitch:n,lift:o,roll:r}),E=6.4;function rt(t){const e=t<0?1:-1,n=1-Math.abs(t)/2.66;return n<=0?{y:0,slope:0}:{y:.59*D(n),slope:.59*e/2.66*30*n*n*(1-n)*(1-n)}}const F=1024,st=E*2/F,V=new Float64Array(F+1);function j(t){const{y:e,slope:n}=rt(t),o=Math.atan(n);return{cx:t-S*Math.sin(o),cy:e+S*Math.cos(o),theta:o}}for(let t=1,e=j(-E);t<=F;t++){const n=j(t*st-E);V[t]=V[t-1]+Math.hypot(n.cx-e.cx,n.cy-e.cy),e=n}function ct(t){const e=Math.cos(t.pitch),n=Math.sin(t.pitch);return{x:-t.x*e-t.h*n,y:S+t.lift-t.x*n+t.h*e}}const g=12;function lt(){const t=document.createElementNS("http://www.w3.org/2000/svg","svg");t.setAttribute("viewBox","-42 -72 84 76"),t.setAttribute("aria-hidden","true"),t.innerHTML=`<ellipse rx="22" ry="2.1" fill="#335bb533"/>
+    <g stroke-linecap="round" stroke-linejoin="round" stroke="#165bea">
+    <g class="shell"><rect x="-23" y="-8" width="46" height="15" rx="4" fill="#dfeaff" stroke-width="1.6"/>
+    <rect x="-14" y="-13.5" width="28" height="5.5" rx="1.5" fill="#144194"/><path d="M-10-13v-3M-5-13v-3M0-13v-3M5-13v-3M10-13v-3" stroke-width="2"/>
+    <path d="M-5-3H5M-5 0H5M-5 3H5" stroke="#24498a"/>
+    <circle cx="19" cy="-4.7" r="1.4" fill="#04bebb" stroke="none"/></g>
+    <path fill="none" stroke="#6487bd" stroke-width="4.2" class="lower"/>
+    <path fill="none" stroke-width="4.9" class="upper"/>
+    <g fill="#e8f3ff" stroke-width="1.8" class="pins"><circle r="3.6"/><circle r="3"/><circle r="3.6"/><circle r="3"/></g>
+    <g class="spin"><circle r="8.18" fill="#25487a" stroke="#0b1e40" stroke-width="3.4"/>
+    <path stroke="#9cb9f9" stroke-width="1.4" d="M-6 0H6M0-6V6M-4-4l8 8m0-8-8 8"/><circle r="2" fill="#f3f7ff"/></g></g>`;const e=r=>t.querySelector(r),n=t.querySelectorAll(".pins circle"),o=(r,c)=>{const l=ot(0,r),{y:i}=ct(l);e(".shell").setAttribute("transform","translate(0,"+-i*g+")");let h="",s="";l.arms.forEach(({base:M,knee:a},f)=>{const m=[M.x*g,-i*g],x=[a.x*g,-(a.y+i)*g];h+="M"+m+"L"+x,s+="M"+x+"L0 "+-y.radius*g,[m,x].forEach(([w,v],k)=>{const d=n[f*2+k];d.setAttribute("cx",w),d.setAttribute("cy",v)})}),e(".upper").setAttribute("d",h),e(".lower").setAttribute("d",s),e(".spin").setAttribute("transform","translate(0,"+-y.radius*g+") rotate("+c/(g*y.radius)*180/Math.PI+")")};return o(y.rest,0),{frame:t,draw:o}}const b=t=>document.querySelector(t),H=navigator.language.startsWith("en");location.protocol==="file:"&&(b(".home").href="./index.html"),H&&(document.documentElement.lang="en",document.title="404 · Page not found · Hobert",b("h2").textContent="Page not found",b("p").textContent="Our robot is finding a route back to the homepage.",b(".home").textContent="Home ↗",b("button").textContent="Reroute",b("canvas").setAttribute("aria-label","Robot route to the homepage"));const{frame:z,draw:it}=lt(),W=b("#road"),u=b("canvas").getContext("2d");W.append(z);let I=0,q=0;function N(){cancelAnimationFrame(I);const t=U();q%3===1&&t.blocked.delete(116),q%3===2&&t.blocked.delete(233),q++;const{path:e,visited:n}=X(t),o=f=>f%22*40+20,r=f=>Math.floor(f/22)*40+20,c=getComputedStyle(document.documentElement),l=c.getPropertyValue("--blue"),i=c.getPropertyValue("--bg"),h=c.getPropertyValue("--line"),s=matchMedia("(prefers-reduced-motion: reduce)").matches;let M;function a(f){M??(M=f);const m=s?1:Math.min(1,(f-M)/4700);u.clearRect(0,0,880,520);const x=new Set(n.slice(0,Math.ceil(m*n.length*2.65)));for(let p=0;p<286;p++)u.fillStyle=t.blocked.has(p)?"#6a85aa":x.has(p)?h:i,u.fillRect(o(p)-18,r(p)-18,36,36);const w=Math.max(0,(m-.38)/.62),v=w*w*(3-2*w),k=(e.length-1)*v,d=Math.floor(k),$=Math.min(e.length-1,d+1),B=o(e[d])+(o(e[$])-o(e[d]))*(k-d),G=r(e[d])+(r(e[$])-r(e[d]))*(k-d);u.strokeStyle=l,u.lineWidth=9,u.lineCap=u.lineJoin="round",u.beginPath();for(let p=0;p<=d;p++)u.lineTo(o(e[p]),r(e[p]));u.lineTo(B,G),u.stroke();for(const[p,at,ht]of[[o(t.end),r(t.end),"#18b979"],[B,G,l]])u.fillStyle=ht,u.beginPath(),u.arc(p,at,16,0,2*Math.PI),u.fill();const J=v*(W.clientWidth-82);z.style.transform="translateX("+J+"px)",it(y.rest+.32*Math.sin(m*8*Math.PI),J*84/82),b("#result").textContent=m<1?H?"ROUTING…":"正在寻路…":H?"HOME · "+d+" STEPS":"已找到路线 · "+d+" 步",m<1&&(I=requestAnimationFrame(a))}I=requestAnimationFrame(a)}b("button").onclick=N,addEventListener("resize",N),N()})();
+</script></body></html>

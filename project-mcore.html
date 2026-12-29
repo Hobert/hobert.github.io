@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="实习时，我为 STM32 教学套件设计了两块板。一块负责运行和调试程序，另一块接电机和显示屏。">
+<meta name="author" content="Hongbo Xiao">
+<title>Mcore 电控开发板 · 肖宏博</title>
+<link rel="canonical" href="https://hobert.github.io/project-mcore.html">
+<link rel="alternate" hreflang="en" href="https://hobert.github.io/project-mcore-en.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobert.github.io/project-mcore.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Mcore 电控开发板 · 肖宏博">
+<meta property="og:description" content="实习时，我为 STM32 教学套件设计了两块板。一块负责运行和调试程序，另一块接电机和显示屏。">
+<meta property="og:image" content="https://hobert.github.io/assets/share/mcore.png">
+<meta property="og:image:alt" content="STM32 核心板">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hobert.github.io/assets/share/mcore.png">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css?v=500bd994c0">
+
+<link rel="stylesheet" href="./assets/project.css?v=a8895c39ad">
+<script src="./assets/appearance.js?v=8ed3b8ec8f"></script>
+<link rel="stylesheet" href="./assets/interface.css?v=5ec366df11">
+<script defer src="./assets/commands.js?v=1ff4817d54"></script>
+</head>
+<body class="case" data-case="mcore">
+<header><div class="wrap top">
+  <a class="brand" href="./index.html" aria-label="Hobert 首页"><svg viewBox="0 0 46 38" width="40" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2h10l-5.1 14h9.5l5.1-14h10L29 36H19l4.6-12.5h-9.5L9.5 36H0z"/><path d="M38.3 26H46l-3.6 10h-7.7z"/></svg>Hobert</a>
+  <a class="case-back" href="./index.html#projects"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>全部项目</a>
+  <div class="case-tools"><div class="extra-tools"><button data-open-search title="站内搜索 (Ctrl / ⌘ K)" aria-label="搜索全站" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+    <button data-appearance title="切换主题" aria-label="切换主题">
+    <svg viewBox="0 0 24 24" data-icon="system"><circle cx="12" cy="12" r="8.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 24 24" data-icon="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" data-icon="dark"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg>
+    </button></div><a class="lang" href="./project-mcore-en.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>EN</a>
+  <button class="case-share" aria-label="复制链接"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4q0-1-1-1H5a2 2 0 0 0-2 2v10q0 1 1 1h1"/></svg><span>复制链接</span></button></div>
+</div><div class="story-progress"></div></header>
+<main>
+<section class="case-cover"><div class="wrap case-hero">
+  <div><div class="case-code">04 / 06 <i></i> EMBEDDED HARDWARE</div>
+  <h1>Mcore 电控开发板<b>.</b></h1>
+  <p>实习时，我为 STM32 教学套件设计了两块板。一块负责运行和调试程序，另一块接电机和显示屏。</p>
+  <div class="case-byline"><a href="./index.html#about" rel="author">肖宏博</a><span>嵌入式软件开发实习生</span><time>2024</time></div>
+  <div class="case-links"><a href="#notes">研发记录 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <a href="#control">技术流程</a>
+  <a href="#outcome">项目成果</a></div></div>
+  <figure class="case-product"><div aria-hidden="true"></div>
+  <img fetchpriority="high" src="./assets/images/mcore.webp" alt="STM32 核心板">
+  <figcaption><span>FIG. 01</span> STM32 核心板</figcaption></figure>
+</div></section>
+<dl class="wrap case-facts"><div><dt>核心板与扩展板</dt><dd>2</dd></div><div><dt>板载调试</dt><dd>DAPLink</dd></div><div><dt>团队累计售出套件</dt><dd>200+</dd></div></dl>
+<section class="case-notes" id="notes"><div class="wrap">
+  <div class="case-words"><small>01 &nbsp; / &nbsp; FIELD NOTES</small>
+  <h2>一块板兼容两款主控</h2><p>在湖北米醋电子科技有限公司，我要让同一块核心板兼容 STM32F103VET6 和 STM32F407VET6，还要支持板载 DAPLink 调试。我画了两块板的原理图和 PCB，焊接样板并完成首次上电。</p><h3>先测外设，再接上两块板</h3><p>两块板一起调试时，问题很难定位。我写了部分外设驱动，先对 SPI Flash 做写入和回读，再通过 I²C 检查温湿度与姿态数据。接上扩展板后，我再核对电机响应和 OLED 显示。</p>
+  <p class="case-extra">图纸节选自 Mcore 开源工程。对照两张图，可以从原理图上的 SPI Flash 引脚找到 PCB 上对应的四条走线。</p></div>
+  <div class="case-evidence"><figure><button class="field-img " data-zoom aria-label="放大 · 原理图局部，核对芯片与 SPI Flash 的连接。"><img loading="lazy" src="./assets/lab/schematic.webp" alt="原理图局部，核对芯片与 SPI Flash 的连接。"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption><b>01</b> 原理图局部，核对芯片与 SPI Flash 的连接。</figcaption></figure><figure><button class="field-img " data-zoom aria-label="放大 · PCB 局部，橙色标出 SPI 走线。"><img loading="lazy" src="./assets/lab/pcb.webp" alt="PCB 局部，橙色标出 SPI 走线。"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption><b>02</b> PCB 局部，橙色标出 SPI 走线。</figcaption></figure></div>
+</div></section>
+<section id="control" class="wrap case-flow case-block">
+  <div class="case-top"><div><small>02 &nbsp; / &nbsp; SYSTEM</small><h2>技术流程</h2></div>
+  <span>点选节点查看细节</span></div>
+  <div class="case-nodes"><button type="button" data-step="0" aria-pressed="true" aria-controls="case-readout">
+     <small>01 <i></i> MCU</small><strong>核心板</strong>
+     <span hidden>核心板围绕 STM32F103VET6 与 STM32F407VET6 设计，预留板载调试。</span>
+    </button><button type="button" data-step="1" aria-pressed="false" aria-controls="case-readout">
+     <small>02 <i></i> SPI</small><strong>存储回读</strong>
+     <span hidden>写入 SPI Flash，再读出数据核对收发链路。</span>
+    </button><button type="button" data-step="2" aria-pressed="false" aria-controls="case-readout">
+     <small>03 <i></i> I²C</small><strong>传感器</strong>
+     <span hidden>通过 I²C 读取温湿度和姿态数据，逐个验证板载外设。</span>
+    </button><button type="button" data-step="3" aria-pressed="false" aria-controls="case-readout">
+     <small>04 <i></i> I/O</small><strong>双板联调</strong>
+     <span hidden>连接电机控制扩展板后，检查电机响应，并对照 OLED 上的状态。</span>
+    </button></div><div id="case-readout" aria-live="polite"><b>01</b><p>核心板围绕 STM32F103VET6 与 STM32F407VET6 设计，预留板载调试。</p></div>
+</section>
+<section class="wrap case-block case-tests" id="prototype">
+  <div class="case-top"><div><small>03 &nbsp; / &nbsp; PROTOTYPE</small><h2>原型与测试</h2></div></div>
+  <div class="field-grid count-3"><figure><button class="field-img contained" data-zoom aria-label="放大 · STM32 核心板"><img loading="lazy" src="./assets/images/mcore.webp" alt="STM32 核心板"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>STM32 核心板</figcaption></figure><figure><button class="field-img " data-zoom aria-label="放大 · 电控扩展板与核心板装配"><img loading="lazy" src="./assets/images/stack.webp" alt="电控扩展板与核心板装配"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>电控扩展板与核心板装配</figcaption></figure><figure><button class="field-img " data-zoom aria-label="放大 · 样板联调"><img loading="lazy" src="./assets/images/bench.webp" alt="样板联调"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>样板联调</figcaption></figure></div>
+  
+</section>
+<section id="outcome" class="case-result wrap case-block">
+  <div class="case-words"><small>04 &nbsp; / &nbsp; OUTCOME</small><h2>项目成果</h2><p>我完成了双板样机的设计与验证。团队根据首批反馈调整了电源接口，随后分批制板、包装和交付，套件累计售出 200 余套。</p>
+    <div class="case-links"><a href="./lab.html#board"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7ZM3 7l9 5.2L21 7m-9 5.2v10"/></svg>3D 实验室 · 查看开发板</a></div>
+  </div><div class="case-sources"><a href="./index.html#read-portfolio-3"><img loading="lazy" src="./assets/pages/portfolio-3-sm.webp" alt=""><span><small>PDF / 03</small>Mcore STM32 开发板</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./index.html#read-profile-2"><img loading="lazy" src="./assets/pages/profile-2-sm.webp" alt=""><span><small>PPT / 02</small>Mcore · 开发板设计与联调</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./index.html#read-profile-3"><img loading="lazy" src="./assets/pages/profile-3-sm.webp" alt=""><span><small>PPT / 03</small>Mcore · 从样板验证到批量交付</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://oshwhub.com/the-first-development-team-of-no/kong-zhi-ban" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>查看硬件工程<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section>
+<a class="case-end" href="./project-wetland.html"><div class="wrap"><small>下一个项目 &nbsp; / &nbsp; 05</small><strong>湿地卫士 · 轮足机器人 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><img loading="lazy" src="./assets/images/wetland.webp" alt=""></div></a>
+</main>
+<dialog class="lightbox" aria-label="项目原图"><button class="round" aria-label="关闭"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""><p></p></dialog>
+<div id="copy-status" role="status"></div>
+<script defer src="./assets/project.js?v=67e1149906"></script>
+
+</body>
+</html>

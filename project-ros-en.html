@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="In the navigation event, I had to guide the robot through a sequence of goals. In the target event, I worked on detecting moving targets with its onboard camera.">
+<meta name="author" content="Hongbo Xiao">
+<title>Omnidirectional Robot · Hongbo Xiao</title>
+<link rel="canonical" href="https://hobert.github.io/project-ros-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hobert.github.io/project-ros.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobert.github.io/project-ros-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Omnidirectional Robot · Hongbo Xiao">
+<meta property="og:description" content="In the navigation event, I had to guide the robot through a sequence of goals. In the target event, I worked on detecting moving targets with its onboard camera.">
+<meta property="og:image" content="https://hobert.github.io/assets/share/ros-en.png">
+<meta property="og:image:alt" content="Omnidirectional platform">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hobert.github.io/assets/share/ros-en.png">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css?v=500bd994c0">
+
+<link rel="stylesheet" href="./assets/project.css?v=a8895c39ad">
+<script src="./assets/appearance.js?v=8ed3b8ec8f"></script>
+<link rel="stylesheet" href="./assets/interface.css?v=5ec366df11">
+<script defer src="./assets/commands.js?v=1ff4817d54"></script>
+</head>
+<body class="case" data-case="ros">
+<header><div class="wrap top">
+  <a class="brand" href="./en.html" aria-label="Hobert Home"><svg viewBox="0 0 46 38" width="40" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2h10l-5.1 14h9.5l5.1-14h10L29 36H19l4.6-12.5h-9.5L9.5 36H0z"/><path d="M38.3 26H46l-3.6 10h-7.7z"/></svg>Hobert</a>
+  <a class="case-back" href="./en.html#projects"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All projects</a>
+  <div class="case-tools"><div class="extra-tools"><button data-open-search title="Search (Ctrl / ⌘ K)" aria-label="Search site" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+    <button data-appearance title="Change theme" aria-label="Change theme">
+    <svg viewBox="0 0 24 24" data-icon="system"><circle cx="12" cy="12" r="8.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 24 24" data-icon="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" data-icon="dark"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg>
+    </button></div><a class="lang" href="./project-ros.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a>
+  <button class="case-share" aria-label="Copy link"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4q0-1-1-1H5a2 2 0 0 0-2 2v10q0 1 1 1h1"/></svg><span>Copy link</span></button></div>
+</div><div class="story-progress"></div></header>
+<main>
+<section class="case-cover"><div class="wrap case-hero">
+  <div><div class="case-code">03 / 06 <i></i> MOBILE ROBOTICS</div>
+  <h1>Omnidirectional Robot<b>.</b></h1>
+  <p>In the navigation event, I had to guide the robot through a sequence of goals. In the target event, I worked on detecting moving targets with its onboard camera.</p>
+  <div class="case-byline"><a href="./en.html#about" rel="author">Hongbo Xiao</a><span>Navigation team member and target event lead</span><time>2023 — 2025</time></div>
+  <div class="case-links"><a href="#notes">Field notes <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <a href="#control">How it works</a>
+  <a href="#outcome">Outcome</a></div></div>
+  <figure class="case-product"><div aria-hidden="true"></div>
+  <img fetchpriority="high" src="./assets/images/chassis.webp" alt="Omnidirectional platform">
+  <figcaption><span>FIG. 01</span> Omnidirectional platform</figcaption></figure>
+</div></section>
+<dl class="wrap case-facts"><div><dt>Timeout per goal</dt><dd>60 s</dd></div><div><dt>Global planning rate</dt><dd>5 Hz</dd></div><div><dt>Local control rate</dt><dd>10 Hz</dd></div></dl>
+<section class="case-notes" id="notes"><div class="wrap">
+  <div class="case-words"><small>01 &nbsp; / &nbsp; FIELD NOTES</small>
+  <h2>From simulation to the course</h2><p>I tested routes in Gazebo, deployed ROS on an Intel NUC and connected the STM32F4 chassis. I used Gmapping, AMCL and DWA for mapping, localisation and obstacle avoidance. My script sent goals in sequence via actionlib and cancelled a goal if it timed out after 60 seconds.</p><h3>Onboard vision in the target event</h3><p>The target event included ring, rotating and moving targets. I led the team for two years, designing the system and integrating onboard vision. I used OpenCV to process camera frames and checked detections on the vehicle display.</p>
+  <p class="case-extra">Navigation and vision were validated separately. The lab offers an A* exercise, while DWA handled local planning on the robot.</p></div>
+  <div class="case-evidence"><figure><button class="field-img map-detail" data-zoom aria-label="Enlarge · Original occupancy grid at 2 cm per cell."><img loading="lazy" src="./assets/lab/ros-grid.png" alt="Original occupancy grid at 2 cm per cell."><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption><b>01</b> Original occupancy grid at 2 cm per cell.</figcaption></figure><figure><button class="field-img " data-zoom aria-label="Enlarge · Mapping and status on the vehicle display."><img loading="lazy" src="./assets/images/nav.webp" alt="Mapping and status on the vehicle display."><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption><b>02</b> Mapping and status on the vehicle display.</figcaption></figure></div>
+</div></section>
+<section id="control" class="wrap case-flow case-block">
+  <div class="case-top"><div><small>02 &nbsp; / &nbsp; SYSTEM</small><h2>How it works</h2></div>
+  <span>Select a step to see details</span></div>
+  <div class="case-nodes"><button type="button" data-step="0" aria-pressed="true" aria-controls="case-readout">
+     <small>01 <i></i> SCAN</small><strong>Mapping</strong>
+     <span hidden>Lidar scans feed Gmapping to build an occupancy grid.</span>
+    </button><button type="button" data-step="1" aria-pressed="false" aria-controls="case-readout">
+     <small>02 <i></i> AMCL</small><strong>Localisation</strong>
+     <span hidden>AMCL estimates robot position and heading on the map.</span>
+    </button><button type="button" data-step="2" aria-pressed="false" aria-controls="case-readout">
+     <small>03 <i></i> GOALS</small><strong>Goal dispatch</strong>
+     <span hidden>An actionlib dispatcher sends poses to move_base in sequence, checks status and cancels timed-out goals.</span>
+    </button><button type="button" data-step="3" aria-pressed="false" aria-controls="case-readout">
+     <small>04 <i></i> DWA</small><strong>Local planning</strong>
+     <span hidden>DWA handles local planning and avoidance. The STM32F4 chassis executes motion commands.</span>
+    </button></div><div id="case-readout" aria-live="polite"><b>01</b><p>Lidar scans feed Gmapping to build an occupancy grid.</p></div>
+</section>
+<section class="wrap case-block case-tests" id="prototype">
+  <div class="case-top"><div><small>03 &nbsp; / &nbsp; PROTOTYPE</small><h2>Prototype & testing</h2></div></div>
+  <div class="field-grid count-2"><figure><button class="field-img contained" data-zoom aria-label="Enlarge · Omnidirectional platform"><img loading="lazy" src="./assets/images/chassis.webp" alt="Omnidirectional platform"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>Omnidirectional platform</figcaption></figure><figure><button class="field-img " data-zoom aria-label="Enlarge · Navigation arena"><img loading="lazy" src="./assets/images/survey.webp" alt="Navigation arena"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>Navigation arena</figcaption></figure></div>
+  
+</section>
+<section id="outcome" class="case-result wrap case-block">
+  <div class="case-words"><small>04 &nbsp; / &nbsp; OUTCOME</small><h2>Outcome</h2><p>At the China Robot and AI Competition, our navigation team won a national second prize in 2024. I led the target event team to a national first prize in 2024 and a second prize in 2025.</p>
+    <div class="case-links"><a href="./lab-en.html#ros"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7ZM3 7l9 5.2L21 7m-9 5.2v10"/></svg>3D lab · Plan a route</a></div>
+  </div><div class="case-sources"><a href="./en.html#read-portfolio-4"><img loading="lazy" src="./assets/pages/portfolio-4-sm.webp" alt=""><span><small>PDF / 04</small>ROS omnidirectional robot</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#read-projects-2"><img loading="lazy" src="./assets/pages/projects-2-sm.webp" alt=""><span><small>PPT / 02</small>Robot competitions · Multi-goal navigation and vision</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#certificate-02"><img loading="lazy" src="./assets/certificates/02-sm.webp" alt=""><span><small>2024 / National second prize</small>China Robot and AI Competition</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#certificate-01"><img loading="lazy" src="./assets/certificates/01-sm.webp" alt=""><span><small>2024 / National first prize</small>China Robot and AI Competition</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#certificate-03"><img loading="lazy" src="./assets/certificates/03-sm.webp" alt=""><span><small>2025 / National second prize</small>China Robot and AI Competition</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/Hobert/robotics-embedded-portfolio/tree/main/projects/ros-mobile-robot" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54l-.02-2.1c-3.13.68-3.8-1.34-3.8-1.34-.5-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.58 0-1.23.43-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.04.76 2.1l-.01 3.1c0 .3.2.65.77.54A11.3 11.3 0 0 0 12 .9Z"/></svg>Repository and records<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section>
+<a class="case-end" href="./project-mcore-en.html"><div class="wrap"><small>Next project &nbsp; / &nbsp; 04</small><strong>Mcore Control Boards <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><img loading="lazy" src="./assets/images/mcore.webp" alt=""></div></a>
+</main>
+<dialog class="lightbox" aria-label="Full-size image"><button class="round" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""><p></p></dialog>
+<div id="copy-status" role="status"></div>
+<script defer src="./assets/project.js?v=67e1149906"></script>
+
+</body>
+</html>

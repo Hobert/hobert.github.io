@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Our competition track had staggered bridges and steps. My job was to keep the robot balanced on two wheels as it followed the line.">
+<meta name="author" content="Hongbo Xiao">
+<title>Five-bar Balancing Robot · Hongbo Xiao</title>
+<link rel="canonical" href="https://hobert.github.io/project-balance-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://hobert.github.io/project-balance.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hobert.github.io/project-balance-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Five-bar Balancing Robot · Hongbo Xiao">
+<meta property="og:description" content="Our competition track had staggered bridges and steps. My job was to keep the robot balanced on two wheels as it followed the line.">
+<meta property="og:image" content="https://hobert.github.io/assets/share/balance-en.png">
+<meta property="og:image:alt" content="Two-wheel prototype">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hobert.github.io/assets/share/balance-en.png">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css?v=500bd994c0">
+
+<link rel="stylesheet" href="./assets/project.css?v=a8895c39ad">
+<script src="./assets/appearance.js?v=8ed3b8ec8f"></script>
+<link rel="stylesheet" href="./assets/interface.css?v=5ec366df11">
+<script defer src="./assets/commands.js?v=1ff4817d54"></script>
+</head>
+<body class="case" data-case="balance">
+<header><div class="wrap top">
+  <a class="brand" href="./en.html" aria-label="Hobert Home"><svg viewBox="0 0 46 38" width="40" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2h10l-5.1 14h9.5l5.1-14h10L29 36H19l4.6-12.5h-9.5L9.5 36H0z"/><path d="M38.3 26H46l-3.6 10h-7.7z"/></svg>Hobert</a>
+  <a class="case-back" href="./en.html#projects"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All projects</a>
+  <div class="case-tools"><div class="extra-tools"><button data-open-search title="Search (Ctrl / ⌘ K)" aria-label="Search site" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></svg></button>
+    <button data-appearance title="Change theme" aria-label="Change theme">
+    <svg viewBox="0 0 24 24" data-icon="system"><circle cx="12" cy="12" r="8.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 24 24" data-icon="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg viewBox="0 0 24 24" data-icon="dark"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.2a9 9 0 1 0 11 11Z"/></svg>
+    </button></div><a class="lang" href="./project-balance.html"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg>中文</a>
+  <button class="case-share" aria-label="Copy link"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4q0-1-1-1H5a2 2 0 0 0-2 2v10q0 1 1 1h1"/></svg><span>Copy link</span></button></div>
+</div><div class="story-progress"></div></header>
+<main>
+<section class="case-cover"><div class="wrap case-hero">
+  <div><div class="case-code">01 / 06 <i></i> MOTION CONTROL</div>
+  <h1>Five-bar Balancing Robot<b>.</b></h1>
+  <p>Our competition track had staggered bridges and steps. My job was to keep the robot balanced on two wheels as it followed the line.</p>
+  <div class="case-byline"><a href="./en.html#about" rel="author">Hongbo Xiao</a><span>Estimation & motion control</span><time>2024 — 2025</time></div>
+  <div class="case-links"><a href="#notes">Field notes <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <a href="#control">How it works</a>
+  <a href="#outcome">Outcome</a></div></div>
+  <figure class="model case-model" aria-label="Five-bar Balancing Robot">
+    <div class="viewport">
+      <img class="poster" src="./assets/images/assembly.webp" alt="Five-bar Balancing Robot">
+      <canvas id="lab-canvas" role="img" aria-label="Drag or use arrows to turn the robot"></canvas>
+      <aside id="chip-info" hidden><button aria-label="Close">×</button><small>AURIX · MCU</small><strong>Infineon TC264</strong>
+      <p>The MCU reads IMU and CCD data. Angle and rate control are cascaded. Wheel speed differences steer the robot.</p>
+      <a href="./project-balance-en.html#control">Control architecture ↗</a></aside>
+      <div class="bench-meters" aria-hidden="true"><span>α <b data-meter="left">51.9°</b></span><span>β <b data-meter="right">51.9°</b></span><span>Pitch <b data-meter="pitch">0.0°</b></span></div><div class="labels"><button class="tag board" aria-expanded="false" aria-controls="chip-info">TC264 <sup>+</sup></button></div>
+    </div>
+    <figcaption>
+      <span class="figure-id">Kinematic demo · Model scale</span>
+      <div class="view-tools"><button type="button" class="demo-switch" aria-expanded="false" aria-controls="motion-deck"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3.8v12.4L16 10Z" stroke-linejoin="round"/></svg><span>Motion</span></button>
+        <button type="button" data-explode aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg><span>Explode</span><span>Assemble</span></button>
+        <button type="button" data-reset aria-label="Reset"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a8.5 8.5 0 1 1 1.4 6M3.5 4.5V11H10"/></svg></button>
+      </div>
+    </figcaption><div id="motion-deck" class="bench-fold" inert><div><div class="demo-deck">
+       <div class="bench-top"><span>Kinematic demo <i>·</i> model scale</span><a href="./lab-en.html#balance">Drag axle ↗</a></div>
+       <div class="bench-live"><label for="leg-height">Height</label><input type="range" id="leg-height" min="1860" max="3760" value="2844" step="1"><output for="leg-height">100%</output>
+       <svg viewBox="0 0 112 28" role="img" aria-label="Height over time"><path d="M0 14H112" stroke="currentColor" stroke-dasharray="3 3" opacity=".3"/><polyline points="0,14 112,14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div>
+       <div class="bench-actions"><button data-demo="cycle" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3.8v12.4L16 10Z" stroke-linejoin="round"/></svg>Squat</button><button data-demo="ramp" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3.8v12.4L16 10Z" stroke-linejoin="round"/></svg>Ramp</button>
+       <button data-xray aria-pressed="false">X-ray</button><button data-chip>TC264</button></div>
+       <p class="bench-note">Height relative to rest. Both angles are measured down from the outward horizontal.</p>
+    </div></div></div>
+  </figure>
+</div></section>
+<dl class="wrap case-facts"><div><dt>Track speed reached</dt><dd>2.5 m/s</dd></div><div><dt>Bridge spacing</dt><dd>10–25 cm</dd></div><div><dt>Course step height</dt><dd>≤ 5 cm</dd></div></dl>
+<section class="case-notes" id="notes"><div class="wrap">
+  <div class="case-words"><small>01 &nbsp; / &nbsp; FIELD NOTES</small>
+  <h2>Measuring gyro bias at rest</h2><p>The gyroscope reported rotation even when the robot was stationary. I measured the bias on each axis, corrected the readings and estimated pitch with a second-order complementary filter. After modelling pitch in Simulink, I implemented cascaded PID control with an outer angle loop and an inner rate loop.</p><h3>Steering and leg height</h3><p>I used one TC264 core to process CCD images of the track and steered by varying the wheel speeds. For uneven sections, I used a lookup table based on the five-bar geometry to switch between preset leg heights.</p>
+  <p class="case-extra">The robot has two five-bar linkages and three preset heights. The kinematic demo uses continuous poses based on model proportions. It does not use calibrated servo data.</p></div>
+  <div class="case-evidence"><figure><button class="field-img " data-zoom aria-label="Enlarge · Raw stationary measurements at left, bias-corrected signals at right."><img loading="lazy" src="./assets/field/gyroscope-calibration.png" alt="Raw stationary measurements at left, bias-corrected signals at right."><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption><b>01</b> Raw stationary measurements at left, bias-corrected signals at right.</figcaption></figure><figure><button class="field-img " data-zoom aria-label="Enlarge · Angular rate in red, raw accelerometer input in green and filtered output in blue."><img loading="lazy" src="./assets/field/attitude-filter.png" alt="Angular rate in red, raw accelerometer input in green and filtered output in blue."><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption><b>02</b> Angular rate in red, raw accelerometer input in green and filtered output in blue.</figcaption></figure></div>
+</div></section>
+<section id="control" class="wrap case-flow case-block">
+  <div class="case-top"><div><small>02 &nbsp; / &nbsp; SYSTEM</small><h2>How it works</h2></div>
+  <span>Select a step to see details</span></div>
+  <div class="case-nodes"><button type="button" data-step="0" aria-pressed="true" aria-controls="case-readout">
+     <small>01 <i></i> IMU</small><strong>Inertial sensing</strong>
+     <span hidden>Record the three angular rates at rest. Remove their offsets before estimating attitude.</span>
+    </button><button type="button" data-step="1" aria-pressed="false" aria-controls="case-readout">
+     <small>02 <i></i> FILTER</small><strong>Attitude estimate</strong>
+     <span hidden>A second-order complementary filter combines acceleration and gyroscope readings to estimate pitch.</span>
+    </button><button type="button" data-step="2" aria-pressed="false" aria-controls="case-readout">
+     <small>03 <i></i> PID / θ</small><strong>Angle loop</strong>
+     <span hidden>The outer loop converts pitch error into an angular-rate setpoint.</span>
+    </button><button type="button" data-step="3" aria-pressed="false" aria-controls="case-readout">
+     <small>04 <i></i> PID / ω</small><strong>Rate loop</strong>
+     <span hidden>The inner loop compares requested and measured rates. Its balance command is subject to output limits.</span>
+    </button></div><div id="case-readout" aria-live="polite"><b>01</b><p>Record the three angular rates at rest. Remove their offsets before estimating attitude.</p></div>
+</section>
+<section class="wrap case-block case-tests" id="prototype">
+  <div class="case-top"><div><small>03 &nbsp; / &nbsp; PROTOTYPE</small><h2>Prototype & testing</h2></div></div>
+  <div class="field-grid count-4"><figure><button class="field-img contained" data-zoom aria-label="Enlarge · Two-wheel prototype"><img loading="lazy" src="./assets/images/leg.webp" alt="Two-wheel prototype"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>Two-wheel prototype</figcaption></figure><figure><button class="field-img contained" data-zoom aria-label="Enlarge · Linkage CAD study"><img loading="lazy" src="./assets/images/rig.webp" alt="Linkage CAD study"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>Linkage CAD study</figcaption></figure><figure><button class="field-img " data-zoom aria-label="Enlarge · Staggered bridge test"><img loading="lazy" src="./assets/images/bridge.webp" alt="Staggered bridge test"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>Staggered bridge test</figcaption></figure><figure><button class="field-img " data-zoom aria-label="Enlarge · Step test"><img loading="lazy" src="./assets/images/steps.webp" alt="Step test"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6"/></svg></span></button><figcaption>Step test</figcaption></figure></div>
+  <div class="case-movie"><div><h3>Linkage kinematics</h3><p>Watch the links turn through a squat and a smooth rise in the road. The animation uses the model scale. Prototype tests are pictured above.</p>
+   <a href="./lab-en.html#balance">Try it in the lab <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+   <video controls playsinline preload="none" muted poster="./assets/field/motion-poster.jpg" aria-label="3D kinematic illustration"><source src="./assets/field/kinematics.mp4" type="video/mp4"></video></div>
+</section>
+<section id="outcome" class="case-result wrap case-block">
+  <div class="case-words"><small>04 &nbsp; / &nbsp; OUTCOME</small><h2>Outcome</h2><p>The robot reached 2.5 m/s on the track. We tested it on staggered bridges, steps and raised blocks. I later applied this work to our national undergraduate innovation project, Wetland Guardian.</p>
+    <div class="case-links"><a href="./lab-en.html#balance"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7ZM3 7l9 5.2L21 7m-9 5.2v10"/></svg>3D lab · Move the axle</a><a href="./lab-en.html#board">Tune PID <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div><div class="case-sources"><a href="./en.html#read-portfolio-6"><img loading="lazy" src="./assets/pages/portfolio-6-sm.webp" alt=""><span><small>PDF / 06</small>Five-bar balancing robot</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="./en.html#read-profile-4"><img loading="lazy" src="./assets/pages/profile-4-sm.webp" alt=""><span><small>PPT / 04</small>Self-balancing robot</span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/Hobert/robotics-embedded-portfolio/tree/main/projects/self-balancing-robot" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54l-.02-2.1c-3.13.68-3.8-1.34-3.8-1.34-.5-1.31-1.25-1.66-1.25-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.28.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.58 0-1.23.43-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.99 0 0 .95-.3 3.11 1.16a10.9 10.9 0 0 1 5.66 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.12 2.99.72.79 1.16 1.8 1.16 3.03 0 4.34-2.64 5.29-5.15 5.57.4.35.76 1.04.76 2.1l-.01 3.1c0 .3.2.65.77.54A11.3 11.3 0 0 0 12 .9Z"/></svg>Repository and records<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section>
+<a class="case-end" href="./project-glove-en.html"><div class="wrap"><small>Next project &nbsp; / &nbsp; 02</small><strong>Haptic Glove <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></strong><img loading="lazy" src="./assets/images/glove.webp" alt=""></div></a>
+</main>
+<dialog class="lightbox" aria-label="Full-size image"><button class="round" aria-label="Close"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><img alt=""><p></p></dialog>
+<div id="copy-status" role="status"></div>
+<script defer src="./assets/project.js?v=67e1149906"></script>
+<script defer src="./assets/project-model.js?v=45a75c19b9"></script>
+</body>
+</html>
